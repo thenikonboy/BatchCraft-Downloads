@@ -38,4 +38,5 @@ public sealed class UserSettings
     public string LastInputFolder { get; set; } = "";
     public string LastOutputFolder { get; set; } = "";
     public string DefaultOutputFolder { get; set; } = "";
+    public string SupporterLicenseKey { get; set; } = "";
 }

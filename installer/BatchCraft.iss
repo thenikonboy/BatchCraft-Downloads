@@ -1,5 +1,5 @@
 ﻿#define MyAppName "BatchCraft"
-#define MyAppVersion "2.2.1"
+#define MyAppVersion "2.3.0"
 #define MyAppPublisher "thenikonboy"
 #define MyAppURL "https://github.com/thenikonboy/BatchCraft-Downloads"
 #define MyAppExeName "BatchCraft.exe"
@@ -42,6 +42,12 @@ Name: "thai"; MessagesFile: "compiler:Languages\Thai.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "สร้างไอคอนบน Desktop"; GroupDescription: "ไอคอนเพิ่มเติม:"; Flags: unchecked
+Name: "contextmenu"; Description: "เพิ่มเมนูคลิกขวา 'เปิดด้วย BatchCraft' สำหรับไฟล์ PDF"; GroupDescription: "การเชื่อมต่อกับ Windows Explorer:"; Flags: checkedonce
+
+[Registry]
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\BatchCraft"; ValueType: string; ValueName: ""; ValueData: "เปิดด้วย BatchCraft"; Flags: uninsdeletekey; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\BatchCraft"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#MyAppExeName}"",0"; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\BatchCraft\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: contextmenu
 
 [Files]
 Source: "..\publish-win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

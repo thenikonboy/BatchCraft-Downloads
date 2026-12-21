@@ -1,26 +1,30 @@
-# BatchCraft 1.4.2 release status — 2026-09-24
+# BatchCraft 2.3.0 release status — 2026-12-21
 
-## Security and update reliability
+## Security, Licensing & Update Reliability
 
-- Installed builds select the standard Setup EXE; portable builds select the ZIP package.
-- A valid GitHub SHA-256 digest is mandatory and verified after download.
-- Partial or checksum-failed downloads are deleted.
-- Portable updates create a backup and restore it if replacement fails.
-- Old update folders and interrupted `.partial` files are cleaned automatically.
-- NuGet audit is enabled for all dependency levels.
-- Automated tests cover digest enforcement, installed/portable selection, Thai and spaced filenames, image-to-PDF, PDF-to-PNG, PDF merge page counts, Split PDF all pages, Extract page ranges, Rotate PDF, page range parsing, multiple PDFs to JPG batch conversion, watermark with Thai text, and duplicate filename auto-rename.
+- Installed builds select the standard Setup EXE (`BatchCraft-Setup-v2.3.0-win-x64.exe`); portable builds select the ZIP package (`BatchCraft-v2.3.0-win-x64.zip`).
+- A valid GitHub SHA-256 digest is mandatory and verified after download; mismatched or partial downloads are deleted immediately.
+- Portable updates create a rollback backup before replacing binaries.
+- Offline ECDSA P-256 + SHA-256 license verification (`BCPRO-...`) connected directly with Multi-App LicenseVault (`F661:08C5:0C2A:DC02`).
+- NuGet security audit (`NuGetAuditMode=all`) enabled across all projects.
 
-## Changes in v1.4.2
+## Highlights in v2.3.0
 
-- **Watermark PDF (ระบบใส่ลายน้ำเอกสาร PDF)**: Complete watermark stamping with custom text, presets ("สำเนาถูกต้อง", "DRAFT", etc.), font size, opacity (5%-100%), angle (45°, 0°, 90°), color (Gray, Red, Blue), page scope, and visual preview navigation.
-- **Square Drop Zones (ช่องลากวางทรงสี่เหลี่ยม)**: Upgraded all tools (PDF to Images, Images to PDF, Merge PDF, Split PDF, Rotate PDF, Watermark PDF) to prominent, modern square drop zones with centered icons, descriptions, and file browsing buttons.
-- **Multiple PDFs to JPG/PNG Batch Conversion (แปลง PDF หลายไฟล์เป็น JPG)**: Drag & drop multiple PDF documents at once in the PDF to Images tab, manage the file list, preview pages of each document, and batch export with aggregated progress.
-- **Duplicate Filename Warning & Auto-Rename (ระบบแจ้งเตือนไฟล์ชื่อซ้ำกัน)**: Interactive prompt providing 3 safe choices whenever destination files collide: Overwrite (ทับไฟล์เดิม), Auto-rename with `(1)` suffix (เปลี่ยนชื่อใหม่อัตโนมัติ), or Cancel (ยกเลิก).
-- **Responsive Layout & Theme Support**: Retains full window responsiveness, bilingual Thai/English localization, and Dark/Light themes across all new components.
+- **Free & PRO Edition Architecture (฿199 Lifetime Upgrade)**: Core everyday PDF tools remain free forever; PRO unlocks advanced power tools via offline ECDSA P-256 keys (`BCPRO-...`), PromptPay Thai QR payment card, and built-in slip/feedback relay.
+- **Next-Gen UI Visual Polish**: Windows 11 DWM Dark/Light native themed titlebar & rounded corners across all 8 themes, gradient brand logo badge, animated dashed glowing drop zones, designer dot-grid preview canvas with elevated paper drop shadows, custom slim pill scrollbars/comboboxes, smooth tab transitions, and floating Toast notifications.
+- **Tiled Pattern Watermarks & Official Thai Rubber Stamps**: Repeating diagonal grid watermarks, double-framed rubber stamps, official Thai `"สำเนาถูกต้อง + ลงชื่อ + วันที่ พ.ศ."` stamp, circular seals, and transparent PNG logo watermarks with live preview overlay.
+- **Interactive E-Signature & True PDF Redaction Studio**: Draw handwritten signatures in blue/black/red ink, import signature photos with automatic white-background removal, stamp dates, and apply permanent pixel-burned True PDF Redaction.
+- **PRO Power Suite**:
+  - **Compress PDF** (3 presets + Grayscale + live size reduction %).
+  - **Page Numbers, Headers & Decorative Page Borders** (Single line, Double formal frame, Modern corner marks, header/footer divider bars, skip cover page).
+  - **Visual Page Organizer & Delete Pages** (Thumbnail grid to reorder, rotate, and delete pages).
+  - **Normalize to A4, Auto-Crop Scanner Margins & N-up Layout** (`2-in-1` and `4-in-1` sheets).
+  - **Offline Thai/English OCR** powered locally by Windows Media OCR Engine.
+  - **One-Click Workflow Recipes** chaining multi-step pipelines across batch files in one click.
+  - **PDF Metadata Cleaner/Editor, WebP support, Drag-and-Drop File Reordering, Cancel Button (`CancellationToken`), and Windows Explorer Context Menu**.
 
 ## Verification
 
-- Automated test suite: passed (16/16 tests, 100% pass rate).
-- Release build: 0 warnings, 0 errors.
-- Self-contained Windows x64 publish: passed.
-- Inno Setup installer maintains stable AppId for upgrade-in-place compatibility.
+- Automated test suite: **58 / 58 tests passed (100%)**.
+- Release build: **0 warnings, 0 errors**.
+- Self-contained Windows x64 publish & Inno Setup installer verified.

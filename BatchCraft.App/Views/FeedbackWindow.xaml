@@ -1,0 +1,79 @@
+<Window x:Class="BatchCraft.App.Views.FeedbackWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="แจ้งปัญหาการใช้งาน &amp; แนะนำฟีเจอร์ — BatchCraft"
+        Icon="pack://application:,,,/Assets/BatchCraft.ico"
+        Width="580" Height="620" ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource WindowBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI">
+  <Grid Margin="18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+      <TextBlock Text="💬 แจ้งปัญหาการใช้งาน &amp; แนะนำฟีเจอร์เพิ่มเติม" FontSize="20" FontWeight="Bold"/>
+      <TextBlock Text="แจ้งบัค เสนอฟีเจอร์ใหม่ หรือสอบถามเรื่องคีย์ PRO ส่งตรงถึงผู้พัฒนาทันที"
+                 Foreground="{DynamicResource MutedBrush}" FontSize="12.5" Margin="0,2,0,0"/>
+    </StackPanel>
+
+    <Border Grid.Row="1" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="16">
+      <StackPanel>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="12"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="ประเภทเรื่อง *" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ComboBox x:Name="CategoryCombo">
+              <ComboBoxItem Content="แนะนำฟีเจอร์ใหม่" IsSelected="True"/>
+              <ComboBoxItem Content="แจ้งบัค / ปัญหาการใช้งาน"/>
+              <ComboBoxItem Content="ปัญหาไฟล์ PDF / รูปภาพ"/>
+              <ComboBoxItem Content="สอบถามเรื่องคีย์ PRO / ย้ายเครื่อง"/>
+              <ComboBoxItem Content="ติดต่อสอบถาม / อื่นๆ"/>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="ช่องทางติดต่อกลับ (LINE ID / อีเมล)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ContactBox" ToolTip="ระบุไว้เพื่อให้ผู้พัฒนาติดต่อกลับหรือแจ้งผลแก้ไขได้ครับ"/>
+          </StackPanel>
+        </Grid>
+
+        <TextBlock Text="หัวข้อเรื่อง *" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <TextBox x:Name="TitleBox" Margin="0,0,0,10"/>
+
+        <TextBlock Text="รายละเอียดเพิ่มเติม *" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <TextBox x:Name="DescriptionBox" Height="130" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Padding="8" Margin="0,0,0,10"/>
+
+        <CheckBox x:Name="IncludeDiagnosticsCheck" IsChecked="True" Foreground="{DynamicResource TextBrush}"
+                  Content="แนบเวอร์ชันโปรแกรม, รุ่น Windows, Machine ID และ Error Log ล่าสุด (ช่วยให้แก้บัคไวขึ้น)"
+                  FontSize="12" Margin="0,0,0,6"/>
+
+        <Border Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,0,0,8">
+          <StackPanel>
+            <TextBlock Text="ตัวอย่างข้อมูล Log ที่จะแนบไปด้วย (ไม่มีเนื้อหาไฟล์ PDF ส่วนตัวใดๆ):" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,4"/>
+            <TextBox x:Name="DiagnosticPreviewBox" Height="74" IsReadOnly="True" FontSize="11" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" Background="Transparent" BorderThickness="0"/>
+          </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="StatusText" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="2" Margin="0,12,0,0">
+      <WrapPanel HorizontalAlignment="Left">
+        <Button Content="ส่งผ่าน GitHub Issues" Margin="0,0,6,0" Padding="12,8" Click="OnOpenGitHubIssueClick"/>
+        <Button Content="คัดลอกข้อความ" Padding="12,8" Click="OnCopySummaryClick"/>
+      </WrapPanel>
+      <WrapPanel HorizontalAlignment="Right">
+        <Button Content="ปิด" Margin="0,0,8,0" Padding="14,8" Click="OnCloseClick"/>
+        <Button x:Name="SendButton" Content="ส่งเรื่องถึงผู้พัฒนาทันที" Padding="16,8" Background="#059669" Foreground="White" FontWeight="Bold" Click="OnSendClick"/>
+      </WrapPanel>
+    </Grid>
+  </Grid>
+</Window>

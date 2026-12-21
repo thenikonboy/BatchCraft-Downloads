@@ -238,6 +238,39 @@ public static class ThemeService
         SetBrush(resources, "BadgeBgBrush", theme.BadgeBg);
         SetBrush(resources, "BadgeBorderBrush", theme.BadgeBorder);
         SetBrush(resources, "BadgeTextBrush", theme.BadgeText);
+
+        // Designer Dot-Grid Canvas Brush for PDF/Image Preview Viewports
+        var dotColor = ParseColor(theme.Muted);
+        var dotAlphaColor = System.Windows.Media.Color.FromArgb(theme.IsDark ? (byte)42 : (byte)55, dotColor.R, dotColor.G, dotColor.B);
+        var dotBrush = new SolidColorBrush(dotAlphaColor);
+        dotBrush.Freeze();
+        var bgBrush = CreateBrush(theme.Drop);
+
+        var drawingGroup = new DrawingGroup();
+        drawingGroup.Children.Add(new GeometryDrawing(bgBrush, null, new RectangleGeometry(new Rect(0, 0, 18, 18))));
+        drawingGroup.Children.Add(new GeometryDrawing(dotBrush, null, new EllipseGeometry(new System.Windows.Point(9, 9), 1.15, 1.15)));
+        drawingGroup.Freeze();
+
+        var canvasGridBrush = new DrawingBrush(drawingGroup)
+        {
+            TileMode = TileMode.Tile,
+            Viewport = new Rect(0, 0, 18, 18),
+            ViewportUnits = BrushMappingMode.Absolute
+        };
+        canvasGridBrush.Freeze();
+        resources["CanvasDotGridBrush"] = canvasGridBrush;
+
+        // Elevated Paper Drop-Shadow for PDF Pages
+        var paperShadow = new DropShadowEffect
+        {
+            Color = System.Windows.Media.Color.FromRgb(0, 0, 0),
+            BlurRadius = theme.IsDark ? 24 : 18,
+            ShadowDepth = theme.IsDark ? 6 : 4,
+            Direction = 270,
+            Opacity = theme.IsDark ? 0.55 : 0.20
+        };
+        paperShadow.Freeze();
+        resources["PaperDropShadow"] = paperShadow;
     }
 
     public static SolidColorBrush CreateBrush(string hex)

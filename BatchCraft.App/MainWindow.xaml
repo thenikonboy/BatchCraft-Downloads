@@ -2,20 +2,15 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="BatchCraft" Icon="Assets/BatchCraft.ico"
-        Height="780" Width="1140" MinHeight="680" MinWidth="980" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
+        Height="820" Width="1220" MinHeight="700" MinWidth="1040" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
         Background="{DynamicResource WindowBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI">
   <Window.Resources>
-    <SolidColorBrush x:Key="WindowBrush" Color="#0B0F19"/><SolidColorBrush x:Key="PanelBrush" Color="#111827"/>
-    <SolidColorBrush x:Key="InputBrush" Color="#151F32"/><SolidColorBrush x:Key="TextBrush" Color="#F8FAFC"/>
-    <SolidColorBrush x:Key="MutedBrush" Color="#94A3B8"/><SolidColorBrush x:Key="BorderBrush" Color="#1E293B"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#2563EB"/><SolidColorBrush x:Key="AccentHoverBrush" Color="#1D4ED8"/>
-    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF"/><SolidColorBrush x:Key="DropBrush" Color="#0F172A"/>
-    <SolidColorBrush x:Key="StatusBrush" Color="#0B1120"/><SolidColorBrush x:Key="SuccessBrush" Color="#10B981"/>
-    <SolidColorBrush x:Key="BadgeBgBrush" Color="#1E3A8A"/><SolidColorBrush x:Key="BadgeBorderBrush" Color="#3B82F6"/>
-    <SolidColorBrush x:Key="BadgeTextBrush" Color="#60A5FA"/>
     <DropShadowEffect x:Key="TabActiveShadow" Color="#2563EB" BlurRadius="10" ShadowDepth="2" Opacity="0.4"/>
+    <DropShadowEffect x:Key="DropZoneGlowShadow" Color="#3B82F6" BlurRadius="18" ShadowDepth="0" Opacity="0.35"/>
+    <DropShadowEffect x:Key="ToastShadow" Color="#000000" BlurRadius="24" ShadowDepth="6" Opacity="0.48"/>
 
-    <!-- Vector Path Icon Geometries (16x16 standard) -->
+    <!-- Vector Path Icon Geometries -->
+    <Geometry x:Key="IconBrandLayersGeometry">M8,1 L15,4.5 L8,8 L1,4.5 Z M1,8 L8,11.5 L15,8 L15,9.6 L8,13.1 L1,9.6 Z M1,11.4 L8,14.9 L15,11.4 L15,13 L8,16.5 L1,13 Z</Geometry>
     <Geometry x:Key="IconPdfToImagesGeometry">M3,1 C2.45,1 2,1.45 2,2 L2,14 C2,14.55 2.45,15 3,15 L7,15 L7,13.5 L3.5,13.5 L3.5,2.5 L7,2.5 L7,6 L10.5,6 L10.5,7 L12,7 L12,5.5 L7.5,1 L3,1 Z M9,9 C8.45,9 8,9.45 8,10 L8,15 C8,15.55 8.45,16 9,16 L15,16 C15.55,16 16,15.55 16,15 L16,10 C16,9.45 15.55,9 15,9 L9,9 Z M9.5,14.5 L14.5,14.5 L13.2,12.8 L12.1,14.1 L11.2,13 L9.5,14.5 Z</Geometry>
     <Geometry x:Key="IconImagesToPdfGeometry">M1,2 C1,1.45 1.45,1 2,1 L7,1 C7.55,1 8,1.45 8,2 L8,7 C8,7.55 7.55,8 7,8 L2,8 C1.45,8 1,7.55 1,7 L1,2 Z M2.2,6.8 L6.8,6.8 L5.5,5.1 L4.4,6.4 L3.5,5.3 L2.2,6.8 Z M9.5,2 L14,2 C14.55,2 15,2.45 15,3 L15,14 C15,14.55 14.55,15 14,15 L9.5,15 C8.95,15 8.5,14.55 8.5,14 L8.5,3 C8.5,2.45 8.95,2 9.5,2 Z M10,3.5 L13.5,3.5 L13.5,5.5 L10,5.5 Z M10,7.5 L13.5,7.5 L13.5,8.7 L10,8.7 Z M10,10.2 L13.5,10.2 L13.5,11.4 L10,11.4 Z</Geometry>
     <Geometry x:Key="IconMergePdfGeometry">M2,1 C1.45,1 1,1.45 1,2 L1,11 C1,11.55 1.45,12 2,12 L4,12 L4,10.5 L2.5,10.5 L2.5,2.5 L6.5,2.5 L6.5,5.5 L9.5,5.5 L9.5,6.5 L11,6.5 L11,5 L7,1 L2,1 Z M6,6 C5.45,6 5,6.45 5,7 L5,15 C5,15.55 5.45,16 6,16 L14,16 C14.55,16 15,15.55 15,15 L15,9.5 L11.5,6 L6,6 Z M11,7.2 L13.8,10 L11,10 Z M7,11 L9,11 L9,9 L10.5,9 L10.5,11 L12.5,11 L12.5,12.5 L10.5,12.5 L10.5,14.5 L9,14.5 L9,12.5 L7,12.5 Z</Geometry>
@@ -23,35 +18,12 @@
     <Geometry x:Key="IconRotatePdfGeometry">M8,1 C11.9,1 15,4.1 15,8 C15,9.6 14.5,11.1 13.5,12.3 L12.3,11.2 C13,10.3 13.5,9.2 13.5,8 C13.5,5 11,2.5 8,2.5 C6.3,2.5 4.8,3.3 3.8,4.5 L6,6.7 L1,6.7 L1,1.7 L2.8,3.5 C4.1,2 6,1 8,1 Z M6,7.5 L10.5,7.5 C11.1,7.5 11.5,7.9 11.5,8.5 L11.5,13.5 C11.5,14.1 11.1,14.5 10.5,14.5 L6,14.5 C5.4,14.5 5,14.1 5,13.5 L5,8.5 C5,7.9 5.4,7.5 6,7.5 Z</Geometry>
     <Geometry x:Key="IconWatermarkGeometry">M6,2 C6,1.4 6.5,1 7,1 L9,1 C9.5,1 10,1.4 10,2 L10,5 L12,5 C13.1,5 14,5.9 14,7 L14,9 L2,9 L2,7 C2,5.9 2.9,5 4,5 L6,5 Z M1,11 L15,11 C15.5,11 16,11.5 16,12 L16,14 C16,14.5 15.5,15 15,15 L1,15 C0.5,15 0,14.5 0,14 L0,12 C0,11.5 0.5,11 1,11 Z</Geometry>
     <Geometry x:Key="IconLockGeometry">M5,7 L5,5 A3,3 0 0,1 11,5 L11,7 L12,7 C12.8,7 13.5,7.7 13.5,8.5 L13.5,14 C13.5,14.8 12.8,15.5 12,15.5 L4,15.5 C3.2,15.5 2.5,14.8 2.5,14 L2.5,8.5 C2.5,7.7 3.2,7 4,7 L5,7 Z M6.5,7 L9.5,7 L9.5,5 A1.5,1.5 0 0,0 6.5,5 L6.5,7 Z M8,10 A1.2,1.2 0 1,0 8,12.4 A1.2,1.2 0 0,0 8,10 Z</Geometry>
+    <Geometry x:Key="IconProToolsGeometry">M8,1 L10.2,5.4 L15,6.1 L11.5,9.5 L12.3,14.3 L8,12 L3.7,14.3 L4.5,9.5 L1,6.1 L5.8,5.4 Z</Geometry>
     <Geometry x:Key="IconSettingsGeometry">M8,5.2 A2.8,2.8 0 1,0 8,10.8 A2.8,2.8 0 0,0 8,5.2 Z M15.2,7.2 L13.9,7 A5.2,5.2 0 0,0 13.3,5.7 L14.2,4.6 A0.7,0.7 0 0,0 14.1,3.6 L13,2.5 A0.7,0.7 0 0,0 12,2.4 L10.9,3.3 A5.2,5.2 0 0,0 9.6,2.7 L9.4,1.4 A0.7,0.7 0 0,0 8.7,0.8 L7.3,0.8 A0.7,0.7 0 0,0 6.6,1.4 L6.4,2.7 A5.2,5.2 0 0,0 5.1,3.3 L4,2.4 A0.7,0.7 0 0,0 3,2.5 L1.9,3.6 A0.7,0.7 0 0,0 1.8,4.6 L2.7,5.7 A5.2,5.2 0 0,0 2.1,7 L0.8,7.2 A0.7,0.7 0 0,0 0.2,7.9 L0.2,9.3 A0.7,0.7 0 0,0 0.8,10 L2.1,10.2 A5.2,5.2 0 0,0 2.7,11.5 L1.8,12.6 A0.7,0.7 0 0,0 1.9,13.6 L3,14.7 A0.7,0.7 0 0,0 4,14.8 L5.1,13.9 A5.2,5.2 0 0,0 6.4,14.5 L6.6,15.8 A0.7,0.7 0 0,0 7.3,16.4 L8.7,16.4 A0.7,0.7 0 0,0 9.4,15.8 L9.6,14.5 A5.2,5.2 0 0,0 10.9,13.9 L12,14.8 A0.7,0.7 0 0,0 13,14.7 L14.1,13.6 A0.7,0.7 0 0,0 14.2,12.6 L13.3,11.5 A5.2,5.2 0 0,0 13.9,10.2 L15.2,10 A0.7,0.7 0 0,0 15.8,9.3 L15.8,7.9 A0.7,0.7 0 0,0 15.2,7.2 Z</Geometry>
     <Geometry x:Key="IconAboutGeometry">M8,1 A7,7 0 1,0 8,15 A7,7 0 0,0 8,1 Z M7.2,4.2 A0.9,0.9 0 1,1 8.8,4.2 A0.9,0.9 0 0,1 7.2,4.2 Z M7,6.5 L9,6.5 L9,11.5 L7,11.5 Z</Geometry>
 
-    <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Style>
-    <Style TargetType="Button">
-      <Setter Property="Padding" Value="14,8"/>
-      <Setter Property="Margin" Value="0,0,8,0"/>
-      <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Background" Value="{DynamicResource InputBrush}"/>
-      <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
-      <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
-              </Trigger>
-              <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Opacity" Value="0.5"/>
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
+    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Margin" Value="0,0,6,0"/>
     </Style>
     <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
       <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
@@ -76,11 +48,14 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <Style x:Key="ProPillButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+      <Setter Property="Background" Value="#D97706"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Padding" Value="12,7"/>
+    </Style>
     <Style x:Key="ChoiceButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="MinWidth" Value="88"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
-    <Style TargetType="TextBox"><Setter Property="Padding" Value="9,7"/><Setter Property="Background" Value="{DynamicResource InputBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/></Style>
-    <Style TargetType="PasswordBox"><Setter Property="Padding" Value="9,7"/><Setter Property="Background" Value="{DynamicResource InputBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/></Style>
-    <Style TargetType="ComboBox"><Setter Property="Padding" Value="8"/><Setter Property="Background" Value="{DynamicResource InputBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Style>
     <Style TargetType="ListBox"><Setter Property="Background" Value="{DynamicResource InputBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/></Style>
+
     <Style TargetType="TabControl">
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
@@ -94,9 +69,8 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
               </Grid.RowDefinitions>
-              <!-- Unified Modern Navigation Bar -->
-              <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="6,5" Margin="0,0,0,10">
-                <StackPanel Orientation="Horizontal" IsItemsHost="True" VerticalAlignment="Center"/>
+              <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="5,5" Margin="0,0,0,10">
+                <WrapPanel Orientation="Horizontal" IsItemsHost="True" VerticalAlignment="Center"/>
               </Border>
               <Border Grid.Row="1" Background="Transparent">
                 <ContentPresenter ContentSource="SelectedContent"/>
@@ -109,9 +83,9 @@
     <Style TargetType="TabItem">
       <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
       <Setter Property="Background" Value="Transparent"/>
-      <Setter Property="Padding" Value="12,7"/>
-      <Setter Property="Margin" Value="0,0,4,0"/>
-      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Margin" Value="0,0,3,0"/>
+      <Setter Property="Height" Value="34"/>
       <Setter Property="VerticalContentAlignment" Value="Center"/>
       <Setter Property="HorizontalContentAlignment" Value="Center"/>
       <Setter Property="Cursor" Value="Hand"/>
@@ -141,15 +115,52 @@
         </Setter.Value>
       </Setter>
     </Style>
+
     <Style x:Key="Panel" TargetType="Border">
       <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="CornerRadius" Value="14"/>
-      <Setter Property="Padding" Value="18,16"/>
+      <Setter Property="Padding" Value="18,14"/>
       <Setter Property="VerticalAlignment" Value="Stretch"/>
     </Style>
-    <Style x:Key="DropZone" TargetType="Border"><Setter Property="Background" Value="{DynamicResource DropBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/><Setter Property="BorderThickness" Value="1.5"/><Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="18"/><Setter Property="AllowDrop" Value="True"/></Style>
-    <Style x:Key="CompactDropZone" TargetType="Border"><Setter Property="Background" Value="{DynamicResource DropBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/><Setter Property="BorderThickness" Value="1.5"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="14,9"/><Setter Property="AllowDrop" Value="True"/></Style>
-    <Style x:Key="SquareDropZone" TargetType="Border"><Setter Property="Background" Value="{DynamicResource DropBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/><Setter Property="BorderThickness" Value="1.5"/><Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="16,12"/><Setter Property="MinHeight" Value="86"/><Setter Property="AllowDrop" Value="True"/><Setter Property="Cursor" Value="Hand"/></Style>
+
+    <!-- Animated Dashed & Glowing DropZone (Border-safe with VisualBrush dashed stroke & hover glow!) -->
+    <VisualBrush x:Key="DashedAccentBorderBrush" TileMode="Tile" Viewport="0,0,12,12" ViewportUnits="Absolute">
+      <VisualBrush.Visual>
+        <Grid Width="12" Height="12">
+          <Rectangle Width="7" Height="12" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Left"/>
+        </Grid>
+      </VisualBrush.Visual>
+    </VisualBrush>
+
+    <Style x:Key="SquareDropZone" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource DropBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource DashedAccentBorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1.8"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="MinHeight" Value="78"/>
+      <Setter Property="AllowDrop" Value="True"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{DynamicResource InputBrush}"/>
+          <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+          <Setter Property="Effect" Value="{StaticResource DropZoneGlowShadow}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Preview Viewport Card with Designer Dot-Grid Canvas -->
+    <Style x:Key="PreviewViewportCard" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource CanvasDotGridBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="10"/>
+    </Style>
+
     <Style TargetType="ProgressBar">
       <Setter Property="Background" Value="{DynamicResource InputBrush}"/>
       <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
@@ -169,722 +180,1308 @@
         </Setter.Value>
       </Setter>
     </Style>
-  </Window.Resources>
-  <Grid Margin="24"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-    <DockPanel Margin="0,0,0,16">
-      <StackPanel DockPanel.Dock="Left">
+
+    <DataTemplate x:Key="FileItemTemplate">
+      <DockPanel Margin="4,3" LastChildFill="True">
+        <TextBlock DockPanel.Dock="Right" Text="{Binding MetaText}" FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock FontSize="28" FontWeight="Bold" Text="BatchCraft"/>
-          <Border Background="{DynamicResource BadgeBgBrush}" BorderBrush="{DynamicResource BadgeBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center">
-            <TextBlock x:Name="VersionText" Text="PRO" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource BadgeTextBrush}"/>
-          </Border>
+          <TextBlock Text="{Binding Icon}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
         </StackPanel>
-        <TextBlock x:Name="SubtitleText" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0"/>
-      </StackPanel>
-      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-        <Button x:Name="HeaderThaiButton" Content="ไทย" Padding="10,7" Click="Thai_Click"/>
-        <Button x:Name="HeaderEnglishButton" Content="EN" Padding="10,7" Click="English_Click"/>
-        <Button x:Name="HeaderDarkButton" Content="🌙" ToolTip="Dark mode" Padding="10,7" Click="DarkTheme_Click"/>
-        <Button x:Name="HeaderLightButton" Content="☀" ToolTip="Light mode" Padding="10,7" Click="LightTheme_Click"/>
-        <Button x:Name="HeaderThemeButton" Padding="10,7" Click="HeaderThemeButton_Click">
+      </DockPanel>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid Margin="20,14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- HEADER WITH GRADIENT BRAND LOGO BADGE -->
+    <DockPanel Margin="0,0,0,12">
+      <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+        <Border Width="38" Height="38" CornerRadius="10" Margin="0,0,12,0" VerticalAlignment="Center" Effect="{DynamicResource TabActiveShadow}">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+              <GradientStop Color="#2563EB" Offset="0"/>
+              <GradientStop Color="#6366F1" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+          <Path Width="18" Height="18" Stretch="Uniform" Fill="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" Data="{StaticResource IconBrandLayersGeometry}"/>
+        </Border>
+        <StackPanel VerticalAlignment="Center">
           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Ellipse x:Name="HeaderThemeDot" Width="10" Height="10" Fill="{DynamicResource AccentBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+            <TextBlock FontSize="24" FontWeight="Bold" Text="BatchCraft"/>
+            <Border x:Name="VersionBadgeBorder" Background="{DynamicResource BadgeBgBrush}" BorderBrush="{DynamicResource BadgeBorderBrush}" BorderThickness="1" CornerRadius="999" Padding="9,2.5" Margin="10,0,0,0" VerticalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="UpgradePro_Click">
+              <TextBlock x:Name="VersionText" Text="FREE v2.3.0" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource BadgeTextBrush}"/>
+            </Border>
+          </StackPanel>
+          <TextBlock x:Name="SubtitleText" Foreground="{DynamicResource MutedBrush}" FontSize="11.5" Margin="0,1,0,0"/>
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="UpgradeProButton" Style="{StaticResource ProPillButton}" Content="💎 อัปเกรด PRO ฿199" Click="UpgradePro_Click"/>
+        <Button x:Name="FeedbackButton" Content="💬 แจ้งปัญหา" Padding="10,7" Click="Feedback_Click"/>
+        <Button x:Name="HeaderThaiButton" Content="ไทย" Padding="9,7" Click="Thai_Click"/>
+        <Button x:Name="HeaderEnglishButton" Content="EN" Padding="9,7" Click="English_Click"/>
+        <Button x:Name="HeaderDarkButton" Content="🌙" ToolTip="Dark mode" Padding="9,7" Click="DarkTheme_Click"/>
+        <Button x:Name="HeaderLightButton" Content="☀" ToolTip="Light mode" Padding="9,7" Click="LightTheme_Click"/>
+        <Button x:Name="HeaderThemeButton" Padding="9,7" Click="HeaderThemeButton_Click">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse x:Name="HeaderThemeDot" Width="10" Height="10" Fill="{DynamicResource AccentBrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
             <TextBlock x:Name="HeaderThemeName" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
             <TextBlock Text=" ▾" FontSize="10" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
           </StackPanel>
         </Button>
         <Popup x:Name="HeaderThemePopup" PlacementTarget="{Binding ElementName=HeaderThemeButton}" Placement="Bottom" VerticalOffset="6" StaysOpen="False" AllowsTransparency="True">
           <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6">
-            <StackPanel x:Name="HeaderThemeListPanel" Width="210"/>
+            <StackPanel x:Name="HeaderThemeListPanel" Width="225"/>
           </Border>
         </Popup>
-        <Button x:Name="SettingsButton" Click="Settings_Click" Margin="0" MinWidth="104"/>
+        <Button x:Name="SettingsButton" Click="Settings_Click" Margin="0" MinWidth="92"/>
       </StackPanel>
     </DockPanel>
-    <TabControl x:Name="MainTabs" Grid.Row="1" SelectedIndex="0" SelectionChanged="MainTabs_SelectionChanged">
-      <!-- 1. PDF -> Images -->
-      <TabItem x:Name="PdfToImagesTab">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconPdfToImagesGeometry}"/>
-            <TextBlock x:Name="PdfToImagesTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
-            <Grid Margin="0,0,18,0">
-              <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-              </Grid.RowDefinitions>
-              <TextBlock x:Name="PdfToImagesTitle" FontSize="20" FontWeight="SemiBold"/>
-              <TextBlock x:Name="PdfToImagesHint" Grid.Row="1" Margin="0,3,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-              <Border Grid.Row="2" Style="{StaticResource SquareDropZone}" Drop="PdfInput_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickPdf_Click" Margin="0,0,0,8">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                  <Path Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,5" Data="{StaticResource IconPdfToImagesGeometry}"/>
-                  <TextBlock x:Name="DropPdfText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                  <Button x:Name="PickPdfButton" Margin="0,6,0,0" Padding="14,5" Click="PickPdf_Click" HorizontalAlignment="Center"/>
-                </StackPanel>
-              </Border>
-              <ListBox Grid.Row="3" x:Name="PdfToImagesList" MinHeight="130" SelectionMode="Extended" AllowDrop="True" Drop="PdfInput_Drop" DragOver="Files_DragOver" SelectionChanged="PdfToImagesList_SelectionChanged" KeyDown="PdfToImagesList_KeyDown"/>
-              <WrapPanel Grid.Row="4" Margin="0,6,0,8">
-                <Button x:Name="AddMorePdfsButton" Click="AddMorePdfs_Click"/>
-                <Button x:Name="RemovePdfItemButton" Click="RemovePdfItem_Click"/>
-                <Button x:Name="ClearPdfItemsButton" Click="ClearPdfItems_Click"/>
-              </WrapPanel>
-              <Border Grid.Row="5" Background="{DynamicResource InputBrush}" CornerRadius="8" Padding="12,10">
-                <Grid>
+
+    <!-- MAIN TABS + FLOATING TOAST OVERLAY -->
+    <Grid Grid.Row="1">
+      <Grid x:Name="AnimatedTabHost">
+        <Grid.RenderTransform>
+          <TranslateTransform x:Name="AnimatedTabTranslate" Y="0"/>
+        </Grid.RenderTransform>
+        <TabControl x:Name="MainTabs" SelectedIndex="0" SelectionChanged="MainTabs_SelectionChanged">
+          <!-- 1. PDF -> Images -->
+          <TabItem x:Name="PdfToImagesTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconPdfToImagesGeometry}"/>
+                <TextBlock x:Name="PdfToImagesTabHeader" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="370"/></Grid.ColumnDefinitions>
+                <Grid Margin="0,0,16,0">
                   <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                   </Grid.RowDefinitions>
-                  <TextBlock x:Name="ImageOutputLabel" FontSize="12" Margin="0,0,0,4"/>
-                  <DockPanel Grid.Row="1" Margin="0,0,0,8">
-                    <Button x:Name="PickImageOutputButton" DockPanel.Dock="Right" Click="PickImageOutput_Click"/>
-                    <TextBox x:Name="ImageOutputText" IsReadOnly="True"/>
-                  </DockPanel>
-                  <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
-                    <TextBlock x:Name="DpiLabel" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <RadioButton x:Name="Dpi150Option" Content="150 DPI" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
-                    <RadioButton x:Name="Dpi200Option" Content="200 DPI" IsChecked="True" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
-                    <RadioButton x:Name="Dpi300Option" Content="300 DPI" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
-                    <RadioButton x:Name="Dpi600Option" Content="600 DPI" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
-                  </StackPanel>
-                  <DockPanel Grid.Row="3">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                      <RadioButton x:Name="JpegOption" IsChecked="True" Content="JPG (JPEG)" Margin="0,0,18,0" Foreground="{DynamicResource TextBrush}" GroupName="ImageFmt"/>
-                      <RadioButton x:Name="PngOption" Content="PNG" Foreground="{DynamicResource TextBrush}" GroupName="ImageFmt"/>
+                  <TextBlock x:Name="PdfToImagesTitle" FontSize="19" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="PdfToImagesHint" Grid.Row="1" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                  <Border Grid.Row="2" Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="PdfInput_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickPdf_Click" Margin="0,0,0,8">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Path Width="24" Height="24" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" Data="{StaticResource IconPdfToImagesGeometry}"/>
+                      <TextBlock x:Name="DropPdfText" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                      <Button x:Name="PickPdfButton" Margin="0,5,0,0" Padding="14,4" Click="PickPdf_Click" HorizontalAlignment="Center"/>
                     </StackPanel>
-                    <Button x:Name="ConvertPdfButton" HorizontalAlignment="Right" Style="{StaticResource PrimaryButton}" Padding="20,9" Click="ConvertPdf_Click"/>
-                  </DockPanel>
+                  </Border>
+                  <ListBox Grid.Row="3" x:Name="PdfToImagesList" ItemTemplate="{StaticResource FileItemTemplate}" MinHeight="105" SelectionMode="Extended" AllowDrop="True" Drop="PdfInput_Drop" DragOver="Files_DragOver" SelectionChanged="PdfToImagesList_SelectionChanged" KeyDown="PdfToImagesList_KeyDown"/>
+                  <WrapPanel Grid.Row="4" Margin="0,6,0,8">
+                    <Button x:Name="AddMorePdfsButton" Click="AddMorePdfs_Click"/>
+                    <Button x:Name="RemovePdfItemButton" Click="RemovePdfItem_Click"/>
+                    <Button x:Name="ClearPdfItemsButton" Click="ClearPdfItems_Click"/>
+                  </WrapPanel>
+                  <Border Grid.Row="5" Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="12,10">
+                    <Grid>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                      </Grid.RowDefinitions>
+                      <TextBlock x:Name="ImageOutputLabel" FontSize="12" Margin="0,0,0,4"/>
+                      <DockPanel Grid.Row="1" Margin="0,0,0,8">
+                        <Button x:Name="PickImageOutputButton" DockPanel.Dock="Right" Click="PickImageOutput_Click"/>
+                        <TextBox x:Name="ImageOutputText" IsReadOnly="True"/>
+                      </DockPanel>
+                      <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
+                        <TextBlock x:Name="DpiLabel" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <RadioButton x:Name="Dpi150Option" Content="150 DPI" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
+                        <RadioButton x:Name="Dpi200Option" Content="200 DPI" IsChecked="True" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
+                        <RadioButton x:Name="Dpi300Option" Content="300 DPI (PRO)" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
+                        <RadioButton x:Name="Dpi600Option" Content="600 DPI (PRO)" Foreground="{DynamicResource TextBrush}" GroupName="PdfDpi"/>
+                      </StackPanel>
+                      <WrapPanel Grid.Row="3" VerticalAlignment="Center" Margin="0,0,0,8">
+                        <TextBlock x:Name="JpgQualityLabel" Text="คุณภาพ JPG (PRO):" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <Slider x:Name="JpgQualitySlider" Width="110" Minimum="50" Maximum="100" Value="90" SmallChange="5" VerticalAlignment="Center" ValueChanged="JpgQualitySlider_ValueChanged"/>
+                        <TextBlock x:Name="JpgQualityValueText" Text="90%" FontSize="12" Width="38" VerticalAlignment="Center" Margin="6,0,14,0"/>
+                        <CheckBox x:Name="PdfToImgGrayscaleCheck" Content="ขาวดำ (Grayscale PRO)" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}"/>
+                      </WrapPanel>
+                      <DockPanel Grid.Row="4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <RadioButton x:Name="JpegOption" IsChecked="True" Content="JPG (JPEG)" Margin="0,0,16,0" Foreground="{DynamicResource TextBrush}" GroupName="ImageFmt"/>
+                          <RadioButton x:Name="PngOption" Content="PNG" Foreground="{DynamicResource TextBrush}" GroupName="ImageFmt"/>
+                        </StackPanel>
+                        <Button x:Name="ConvertPdfButton" HorizontalAlignment="Right" Style="{StaticResource PrimaryButton}" Padding="18,8" Click="ConvertPdf_Click"/>
+                      </DockPanel>
+                    </Grid>
+                  </Border>
                 </Grid>
-              </Border>
-            </Grid>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
-              <Grid>
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
-                  <Button x:Name="PdfToImagesPrevPageButton" Content="◀" Padding="7,3" Click="PdfToImagesPrevPage_Click"/>
-                  <TextBlock x:Name="PdfToImagesPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
-                  <Button x:Name="PdfToImagesNextPageButton" Content="▶" Padding="7,3" Click="PdfToImagesNextPage_Click"/>
-                </StackPanel>
-                <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=PdfZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
                   <Grid>
-                    <Image x:Name="PdfPreviewImage" Stretch="Uniform" MaxWidth="350" MaxHeight="520">
-                      <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=PdfZoomSlider, Path=Value}" ScaleY="{Binding ElementName=PdfZoomSlider, Path=Value}"/></Image.LayoutTransform>
-                    </Image>
-                    <TextBlock x:Name="PdfPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-                  </Grid>
-                </ScrollViewer>
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                  <Button Content="−" Padding="9,4" Tag="{Binding ElementName=PdfZoomSlider}" Click="ZoomOut_Click"/>
-                  <Slider x:Name="PdfZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
-                  <Button Content="+" Padding="9,4" Tag="{Binding ElementName=PdfZoomSlider}" Click="ZoomIn_Click"/>
-                  <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=PdfZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
-                </StackPanel>
-              </Grid>
-            </Border>
-          </Grid>
-        </Border>
-      </TabItem>
-
-      <!-- 2. Images -> PDF -->
-      <TabItem x:Name="ImagesToPdfTab">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconImagesToPdfGeometry}"/>
-            <TextBlock x:Name="ImagesToPdfTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
-            <Grid Margin="0,0,18,0">
-              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-              <TextBlock x:Name="ImagesToPdfTitle" FontSize="20" FontWeight="SemiBold"/>
-              <TextBlock x:Name="ImagesToPdfHint" Grid.Row="1" Margin="0,3,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-              <Border Grid.Row="2" Style="{StaticResource SquareDropZone}" Drop="Images_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="AddImages_Click" Margin="0,0,0,8">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                  <Path Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,5" Data="{StaticResource IconImagesToPdfGeometry}"/>
-                  <TextBlock Grid.Column="1" x:Name="DropImagesText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                  <TextBlock x:Name="DropImagesSubtext" FontSize="11" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
-                </StackPanel>
-              </Border>
-              <ListBox Grid.Row="3" x:Name="ImageList" MinHeight="150" SelectionMode="Extended" AllowDrop="True" Drop="Images_Drop" DragOver="Files_DragOver" SelectionChanged="ImageList_SelectionChanged" KeyDown="ImageList_KeyDown"/>
-              <Border Grid.Row="4" Background="{DynamicResource InputBrush}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
-                <WrapPanel VerticalAlignment="Center">
-                  <TextBlock x:Name="ImagePageSizeLabel" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                  <RadioButton x:Name="ImageSizeOriginalOption" IsChecked="True" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="ImgPageSize"/>
-                  <RadioButton x:Name="ImageSizeA4AutoOption" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="ImgPageSize"/>
-                  <RadioButton x:Name="ImageSizeA4PortraitOption" Margin="0,0,14,0" Foreground="{DynamicResource TextBrush}" GroupName="ImgPageSize"/>
-                  <CheckBox x:Name="ImageMarginCheck" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}"/>
-                </WrapPanel>
-              </Border>
-              <WrapPanel Grid.Row="5" Margin="0,8,0,0">
-                <Button x:Name="AddImagesButton" Click="AddImages_Click"/>
-                <Button x:Name="RemoveImageButton" Click="RemoveImage_Click"/>
-                <Button x:Name="ImageUpButton" Click="ImageUp_Click"/>
-                <Button x:Name="ImageDownButton" Click="ImageDown_Click"/>
-                <Button x:Name="ClearImagesButton" Click="ClearImages_Click"/>
-                <Button x:Name="CreatePdfButton" Style="{StaticResource PrimaryButton}" Padding="18,9" Click="CreatePdf_Click"/>
-              </WrapPanel>
-            </Grid>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
-              <Grid>
-                <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <ScrollViewer Tag="{Binding ElementName=ImageZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                  <Grid>
-                    <Image x:Name="ImagePreview" Stretch="Uniform" MaxWidth="350" MaxHeight="520">
-                      <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=ImageZoomSlider, Path=Value}" ScaleY="{Binding ElementName=ImageZoomSlider, Path=Value}"/></Image.LayoutTransform>
-                    </Image>
-                    <TextBlock x:Name="ImagePreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-                  </Grid>
-                </ScrollViewer>
-                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-                  <Button Content="−" Padding="9,4" Tag="{Binding ElementName=ImageZoomSlider}" Click="ZoomOut_Click"/>
-                  <Slider x:Name="ImageZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
-                  <Button Content="+" Padding="9,4" Tag="{Binding ElementName=ImageZoomSlider}" Click="ZoomIn_Click"/>
-                  <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=ImageZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
-                </StackPanel>
-              </Grid>
-            </Border>
-          </Grid>
-        </Border>
-      </TabItem>
-
-      <!-- 3. Merge PDF -->
-      <TabItem x:Name="MergePdfTab">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconMergePdfGeometry}"/>
-            <TextBlock x:Name="MergePdfTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
-            <Grid Margin="0,0,18,0">
-              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-              <TextBlock x:Name="MergePdfTitle" FontSize="20" FontWeight="SemiBold"/>
-              <TextBlock x:Name="MergePdfHint" Grid.Row="1" Margin="0,3,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-              <Border Grid.Row="2" Style="{StaticResource SquareDropZone}" Drop="Pdfs_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="AddPdfs_Click" Margin="0,0,0,8">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                  <Path Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,5" Data="{StaticResource IconMergePdfGeometry}"/>
-                  <TextBlock Grid.Column="1" x:Name="DropPdfsText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                  <TextBlock Text="ลากไฟล์ PDF หลายไฟล์มาวางที่นี่เพื่อรวม หรือคลิกเพื่อเลือกไฟล์" FontSize="11" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
-                </StackPanel>
-              </Border>
-              <ListBox Grid.Row="3" x:Name="PdfList" MinHeight="180" SelectionMode="Extended" AllowDrop="True" Drop="Pdfs_Drop" DragOver="Files_DragOver" SelectionChanged="PdfList_SelectionChanged" KeyDown="PdfList_KeyDown"/>
-              <WrapPanel Grid.Row="4" Margin="0,8,0,0">
-                <Button x:Name="AddPdfsButton" Click="AddPdfs_Click"/>
-                <Button x:Name="RemovePdfButton" Click="RemovePdf_Click"/>
-                <Button x:Name="PdfUpButton" Click="PdfUp_Click"/>
-                <Button x:Name="PdfDownButton" Click="PdfDown_Click"/>
-                <Button x:Name="ClearPdfsButton" Click="ClearPdfs_Click"/>
-                <Button x:Name="MergePdfsButton" Style="{StaticResource PrimaryButton}" Padding="18,9" Click="MergePdfs_Click"/>
-              </WrapPanel>
-            </Grid>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
-              <Grid>
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
-                  <Button x:Name="MergePrevPageButton" Content="◀" Padding="7,3" Click="MergePrevPage_Click"/>
-                  <TextBlock x:Name="MergePageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
-                  <Button x:Name="MergeNextPageButton" Content="▶" Padding="7,3" Click="MergeNextPage_Click"/>
-                </StackPanel>
-                <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=MergeZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                  <Grid>
-                    <Image x:Name="MergePreviewImage" Stretch="Uniform" MaxWidth="350" MaxHeight="520">
-                      <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=MergeZoomSlider, Path=Value}" ScaleY="{Binding ElementName=MergeZoomSlider, Path=Value}"/></Image.LayoutTransform>
-                    </Image>
-                    <TextBlock x:Name="MergePreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-                  </Grid>
-                </ScrollViewer>
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                  <Button Content="−" Padding="9,4" Tag="{Binding ElementName=MergeZoomSlider}" Click="ZoomOut_Click"/>
-                  <Slider x:Name="MergeZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
-                  <Button Content="+" Padding="9,4" Tag="{Binding ElementName=MergeZoomSlider}" Click="ZoomIn_Click"/>
-                  <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=MergeZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
-                </StackPanel>
-              </Grid>
-            </Border>
-          </Grid>
-        </Border>
-      </TabItem>
-
-      <!-- 4. Split PDF (New in v1.4.0) -->
-      <TabItem x:Name="SplitPdfTab">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconSplitPdfGeometry}"/>
-            <TextBlock x:Name="SplitPdfTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,16,0">
-              <StackPanel>
-                <TextBlock x:Name="SplitPdfTitle" FontSize="20" FontWeight="SemiBold"/>
-                <TextBlock x:Name="SplitPdfHint" Margin="0,3,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-                <Border Style="{StaticResource SquareDropZone}" Drop="SplitPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickSplitPdf_Click" Margin="0,0,0,10">
-                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Path Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,5" Data="{StaticResource IconSplitPdfGeometry}"/>
-                    <TextBlock x:Name="DropSplitPdfText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                    <Button x:Name="PickSplitPdfButton" Margin="0,6,0,0" Padding="14,5" Click="PickSplitPdf_Click" HorizontalAlignment="Center"/>
-                  </StackPanel>
-                </Border>
-                <TextBlock x:Name="SplitSelectedFileLabel" FontSize="12" Margin="0,0,0,3"/>
-                <TextBox x:Name="SplitPdfInputText" Margin="0,0,0,10" IsReadOnly="True"/>
-
-                <Border Background="{DynamicResource InputBrush}" CornerRadius="8" Padding="14,10" Margin="0,0,0,10">
-                  <StackPanel>
-                    <TextBlock x:Name="SplitModeLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <StackPanel Orientation="Horizontal">
-                      <RadioButton x:Name="SplitAllOption" IsChecked="True" Margin="0,0,20,0" Foreground="{DynamicResource TextBrush}" Checked="SplitMode_Changed"/>
-                      <RadioButton x:Name="ExtractRangeOption" Foreground="{DynamicResource TextBrush}" Checked="SplitMode_Changed"/>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                      <Button x:Name="PdfToImagesPrevPageButton" Content="◀" Padding="7,3" Click="PdfToImagesPrevPage_Click"/>
+                      <TextBlock x:Name="PdfToImagesPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
+                      <Button x:Name="PdfToImagesNextPageButton" Content="▶" Padding="7,3" Click="PdfToImagesNextPage_Click"/>
                     </StackPanel>
-                    <StackPanel x:Name="PageRangePanel" Visibility="Collapsed" Margin="0,8,0,0">
-                      <TextBlock x:Name="PageRangeLabel" FontSize="12"/>
-                      <TextBox x:Name="PageRangeText" Margin="0,3,0,0" Text="1-3, 5"/>
-                      <TextBlock x:Name="PageRangeHint" FontSize="11" Margin="0,2,0,0" Foreground="{DynamicResource MutedBrush}"/>
+                    <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=PdfZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                      <Grid Margin="10">
+                        <Image x:Name="PdfPreviewImage" Stretch="Uniform" MaxWidth="330" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}">
+                          <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=PdfZoomSlider, Path=Value}" ScaleY="{Binding ElementName=PdfZoomSlider, Path=Value}"/></Image.LayoutTransform>
+                        </Image>
+                        <TextBlock x:Name="PdfPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                      </Grid>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                      <Button Content="−" Padding="9,4" Tag="{Binding ElementName=PdfZoomSlider}" Click="ZoomOut_Click"/>
+                      <Slider x:Name="PdfZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
+                      <Button Content="+" Padding="9,4" Tag="{Binding ElementName=PdfZoomSlider}" Click="ZoomIn_Click"/>
+                      <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=PdfZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
                     </StackPanel>
-                  </StackPanel>
+                  </Grid>
                 </Border>
+              </Grid>
+            </Border>
+          </TabItem>
 
-                <TextBlock x:Name="SplitOutputLabel" FontSize="12" Margin="0,0,0,3"/>
-                <DockPanel Margin="0,0,0,12">
-                  <Button x:Name="PickSplitOutputButton" DockPanel.Dock="Right" Click="PickSplitOutput_Click"/>
-                  <TextBox x:Name="SplitOutputText" IsReadOnly="True"/>
-                </DockPanel>
-
-                <Button x:Name="StartSplitButton" HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}" Padding="20,9" Click="StartSplit_Click"/>
+          <!-- 2. Images -> PDF -->
+          <TabItem x:Name="ImagesToPdfTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconImagesToPdfGeometry}"/>
+                <TextBlock x:Name="ImagesToPdfTabHeader" VerticalAlignment="Center"/>
               </StackPanel>
-            </ScrollViewer>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
               <Grid>
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
-                  <Button x:Name="SplitPrevPageButton" Content="◀" Padding="7,3" Click="SplitPrevPage_Click"/>
-                  <TextBlock x:Name="SplitPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
-                  <Button x:Name="SplitNextPageButton" Content="▶" Padding="7,3" Click="SplitNextPage_Click"/>
-                </StackPanel>
-                <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=SplitZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="370"/></Grid.ColumnDefinitions>
+                <Grid Margin="0,0,16,0">
+                  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                  <TextBlock x:Name="ImagesToPdfTitle" FontSize="19" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="ImagesToPdfHint" Grid.Row="1" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                  <Border Grid.Row="2" Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="Images_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="AddImages_Click" Margin="0,0,0,8">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Path Width="24" Height="24" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" Data="{StaticResource IconImagesToPdfGeometry}"/>
+                      <TextBlock x:Name="DropImagesText" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                      <TextBlock x:Name="DropImagesSubtext" FontSize="11" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                  </Border>
+                  <ListBox Grid.Row="3" x:Name="ImageList" ItemTemplate="{StaticResource FileItemTemplate}" MinHeight="140" SelectionMode="Extended" AllowDrop="True"
+                           PreviewMouseLeftButtonDown="ReorderList_PreviewMouseLeftButtonDown" MouseMove="ReorderList_MouseMove"
+                           Drop="Images_Drop" DragOver="Files_DragOver" SelectionChanged="ImageList_SelectionChanged" KeyDown="ImageList_KeyDown"/>
+                  <Border Grid.Row="4" Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="10,8" Margin="0,8,0,0">
+                    <WrapPanel VerticalAlignment="Center">
+                      <TextBlock x:Name="ImagePageSizeLabel" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                      <RadioButton x:Name="ImageSizeOriginalOption" IsChecked="True" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="ImgPageSize"/>
+                      <RadioButton x:Name="ImageSizeA4AutoOption" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" GroupName="ImgPageSize"/>
+                      <RadioButton x:Name="ImageSizeA4PortraitOption" Margin="0,0,14,0" Foreground="{DynamicResource TextBrush}" GroupName="ImgPageSize"/>
+                      <CheckBox x:Name="ImageMarginCheck" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}"/>
+                    </WrapPanel>
+                  </Border>
+                  <WrapPanel Grid.Row="5" Margin="0,8,0,0">
+                    <Button x:Name="AddImagesButton" Click="AddImages_Click"/>
+                    <Button x:Name="RemoveImageButton" Click="RemoveImage_Click"/>
+                    <Button x:Name="ImageUpButton" Click="ImageUp_Click"/>
+                    <Button x:Name="ImageDownButton" Click="ImageDown_Click"/>
+                    <Button x:Name="SortImagesButton" Content="เรียง A–Z" Click="SortImages_Click"/>
+                    <Button x:Name="ClearImagesButton" Click="ClearImages_Click"/>
+                    <Button x:Name="CreatePdfButton" Style="{StaticResource PrimaryButton}" Padding="16,8" Click="CreatePdf_Click"/>
+                  </WrapPanel>
+                </Grid>
+                <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
                   <Grid>
-                    <Image x:Name="SplitPreviewImage" Stretch="Uniform" MaxWidth="350" MaxHeight="520">
-                      <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=SplitZoomSlider, Path=Value}" ScaleY="{Binding ElementName=SplitZoomSlider, Path=Value}"/></Image.LayoutTransform>
-                    </Image>
-                    <TextBlock x:Name="SplitPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <ScrollViewer Tag="{Binding ElementName=ImageZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                      <Grid Margin="10">
+                        <Image x:Name="ImagePreview" Stretch="Uniform" MaxWidth="330" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}">
+                          <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=ImageZoomSlider, Path=Value}" ScaleY="{Binding ElementName=ImageZoomSlider, Path=Value}"/></Image.LayoutTransform>
+                        </Image>
+                        <TextBlock x:Name="ImagePreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                      </Grid>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                      <Button Content="−" Padding="9,4" Tag="{Binding ElementName=ImageZoomSlider}" Click="ZoomOut_Click"/>
+                      <Slider x:Name="ImageZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
+                      <Button Content="+" Padding="9,4" Tag="{Binding ElementName=ImageZoomSlider}" Click="ZoomIn_Click"/>
+                      <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=ImageZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
+                    </StackPanel>
                   </Grid>
-                </ScrollViewer>
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                  <Button Content="−" Padding="9,4" Tag="{Binding ElementName=SplitZoomSlider}" Click="ZoomOut_Click"/>
-                  <Slider x:Name="SplitZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
-                  <Button Content="+" Padding="9,4" Tag="{Binding ElementName=SplitZoomSlider}" Click="ZoomIn_Click"/>
-                  <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=SplitZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
-                </StackPanel>
+                </Border>
               </Grid>
             </Border>
-          </Grid>
-        </Border>
-      </TabItem>
+          </TabItem>
 
-      <!-- 5. Rotate PDF (New in v1.4.0) -->
-      <TabItem x:Name="RotatePdfTab">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconRotatePdfGeometry}"/>
-            <TextBlock x:Name="RotatePdfTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,16,0">
-              <StackPanel>
-                <TextBlock x:Name="RotatePdfTitle" FontSize="20" FontWeight="SemiBold"/>
-                <TextBlock x:Name="RotatePdfHint" Margin="0,3,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-                <Border Style="{StaticResource SquareDropZone}" Drop="RotatePdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickRotatePdf_Click" Margin="0,0,0,10">
-                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Path Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,5" Data="{StaticResource IconRotatePdfGeometry}"/>
-                    <TextBlock x:Name="DropRotatePdfText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                    <Button x:Name="PickRotatePdfButton" Margin="0,6,0,0" Padding="14,5" Click="PickRotatePdf_Click" HorizontalAlignment="Center"/>
-                  </StackPanel>
-                </Border>
-                <TextBlock x:Name="RotateSelectedFileLabel" FontSize="12" Margin="0,0,0,3"/>
-                <TextBox x:Name="RotatePdfInputText" Margin="0,0,0,10" IsReadOnly="True"/>
-
-                <Border Background="{DynamicResource InputBrush}" CornerRadius="8" Padding="14,10" Margin="0,0,0,12">
-                  <StackPanel>
-                    <TextBlock x:Name="RotateAngleLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                      <RadioButton x:Name="Rotate90Option" IsChecked="True" Margin="0,0,16,0" Foreground="{DynamicResource TextBrush}" Checked="RotateOption_Changed"/>
-                      <RadioButton x:Name="Rotate180Option" Margin="0,0,16,0" Foreground="{DynamicResource TextBrush}" Checked="RotateOption_Changed"/>
-                      <RadioButton x:Name="Rotate270Option" Foreground="{DynamicResource TextBrush}" Checked="RotateOption_Changed"/>
-                    </StackPanel>
-
-                    <TextBlock x:Name="RotateScopeLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <WrapPanel Orientation="Horizontal">
-                      <RadioButton x:Name="RotateAllPagesOption" IsChecked="True" Margin="0,0,14,6" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
-                      <RadioButton x:Name="RotateOddPagesOption" Margin="0,0,14,6" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
-                      <RadioButton x:Name="RotateEvenPagesOption" Margin="0,0,14,6" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
-                      <RadioButton x:Name="RotateCustomPagesOption" Margin="0,0,14,6" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
-                    </WrapPanel>
-
-                    <StackPanel x:Name="RotateCustomRangePanel" Visibility="Collapsed" Margin="0,6,0,0">
-                      <TextBlock x:Name="RotateCustomRangeLabel" FontSize="12"/>
-                      <TextBox x:Name="RotateCustomRangeText" Margin="0,3,0,0" Text="1, 3-5"/>
-                    </StackPanel>
-                  </StackPanel>
-                </Border>
-
-                <Button x:Name="StartRotateButton" HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}" Padding="20,9" Click="StartRotate_Click"/>
+          <!-- 3. Merge PDF -->
+          <TabItem x:Name="MergePdfTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconMergePdfGeometry}"/>
+                <TextBlock x:Name="MergePdfTabHeader" VerticalAlignment="Center"/>
               </StackPanel>
-            </ScrollViewer>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
               <Grid>
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
-                  <Button x:Name="RotatePrevPageButton" Content="◀" Padding="7,3" Click="RotatePrevPage_Click"/>
-                  <TextBlock x:Name="RotatePageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
-                  <Button x:Name="RotateNextPageButton" Content="▶" Padding="7,3" Click="RotateNextPage_Click"/>
-                </StackPanel>
-                <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=RotateZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="370"/></Grid.ColumnDefinitions>
+                <Grid Margin="0,0,16,0">
+                  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                  <TextBlock x:Name="MergePdfTitle" FontSize="19" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="MergePdfHint" Grid.Row="1" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                  <Border Grid.Row="2" Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="Pdfs_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="AddPdfs_Click" Margin="0,0,0,8">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Path Width="24" Height="24" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" Data="{StaticResource IconMergePdfGeometry}"/>
+                      <TextBlock x:Name="DropPdfsText" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                      <TextBlock x:Name="DropPdfsSubtext" Text="ลากไฟล์ PDF หรือทั้งโฟลเดอร์มาวางที่นี่ • ลากรายการด้านล่างเพื่อสลับลำดับได้" FontSize="11" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                  </Border>
+                  <ListBox Grid.Row="3" x:Name="PdfList" ItemTemplate="{StaticResource FileItemTemplate}" MinHeight="170" SelectionMode="Extended" AllowDrop="True"
+                           PreviewMouseLeftButtonDown="ReorderList_PreviewMouseLeftButtonDown" MouseMove="ReorderList_MouseMove"
+                           Drop="Pdfs_Drop" DragOver="Files_DragOver" SelectionChanged="PdfList_SelectionChanged" KeyDown="PdfList_KeyDown"/>
+                  <WrapPanel Grid.Row="4" Margin="0,8,0,0">
+                    <Button x:Name="AddPdfsButton" Click="AddPdfs_Click"/>
+                    <Button x:Name="RemovePdfButton" Click="RemovePdf_Click"/>
+                    <Button x:Name="PdfUpButton" Click="PdfUp_Click"/>
+                    <Button x:Name="PdfDownButton" Click="PdfDown_Click"/>
+                    <Button x:Name="SortPdfsButton" Content="เรียง A–Z" Click="SortPdfs_Click"/>
+                    <Button x:Name="ClearPdfsButton" Click="ClearPdfs_Click"/>
+                    <Button x:Name="MergePdfsButton" Style="{StaticResource PrimaryButton}" Padding="16,8" Click="MergePdfs_Click"/>
+                  </WrapPanel>
+                </Grid>
+                <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
                   <Grid>
-                    <Image x:Name="RotatePreviewImage" Stretch="Uniform" MaxWidth="350" MaxHeight="520">
-                      <Image.LayoutTransform>
-                        <TransformGroup>
-                          <RotateTransform x:Name="RotatePreviewTransform" Angle="0"/>
-                          <ScaleTransform ScaleX="{Binding ElementName=RotateZoomSlider, Path=Value}" ScaleY="{Binding ElementName=RotateZoomSlider, Path=Value}"/>
-                        </TransformGroup>
-                      </Image.LayoutTransform>
-                    </Image>
-                    <TextBlock x:Name="RotatePreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                      <Button x:Name="MergePrevPageButton" Content="◀" Padding="7,3" Click="MergePrevPage_Click"/>
+                      <TextBlock x:Name="MergePageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
+                      <Button x:Name="MergeNextPageButton" Content="▶" Padding="7,3" Click="MergeNextPage_Click"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=MergeZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                      <Grid Margin="10">
+                        <Image x:Name="MergePreviewImage" Stretch="Uniform" MaxWidth="330" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}">
+                          <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=MergeZoomSlider, Path=Value}" ScaleY="{Binding ElementName=MergeZoomSlider, Path=Value}"/></Image.LayoutTransform>
+                        </Image>
+                        <TextBlock x:Name="MergePreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                      </Grid>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                      <Button Content="−" Padding="9,4" Tag="{Binding ElementName=MergeZoomSlider}" Click="ZoomOut_Click"/>
+                      <Slider x:Name="MergeZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
+                      <Button Content="+" Padding="9,4" Tag="{Binding ElementName=MergeZoomSlider}" Click="ZoomIn_Click"/>
+                      <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=MergeZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
+                    </StackPanel>
                   </Grid>
-                </ScrollViewer>
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                  <Button Content="−" Padding="9,4" Tag="{Binding ElementName=RotateZoomSlider}" Click="ZoomOut_Click"/>
-                  <Slider x:Name="RotateZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
-                  <Button Content="+" Padding="9,4" Tag="{Binding ElementName=RotateZoomSlider}" Click="ZoomIn_Click"/>
-                  <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=RotateZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
-                </StackPanel>
+                </Border>
               </Grid>
             </Border>
-          </Grid>
-        </Border>
-      </TabItem>
+          </TabItem>
 
-      <!-- 6. Watermark PDF (New in v1.4.1) -->
-      <TabItem x:Name="WatermarkPdfTab">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconWatermarkGeometry}"/>
-            <TextBlock x:Name="WatermarkPdfTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,16,0">
-              <StackPanel>
-                <TextBlock x:Name="WatermarkPdfTitle" FontSize="20" FontWeight="SemiBold"/>
-                <TextBlock x:Name="WatermarkPdfHint" Margin="0,3,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-                <Border Style="{StaticResource SquareDropZone}" Drop="WatermarkPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickWatermarkPdf_Click" Margin="0,0,0,10">
-                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Path Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,5" Data="{StaticResource IconWatermarkGeometry}"/>
-                    <TextBlock x:Name="DropWatermarkPdfText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                    <Button x:Name="PickWatermarkPdfButton" Margin="0,6,0,0" Padding="14,5" Click="PickWatermarkPdf_Click" HorizontalAlignment="Center"/>
-                  </StackPanel>
-                </Border>
-                <TextBlock x:Name="WatermarkSelectedFileLabel" FontSize="12" Margin="0,0,0,3"/>
-                <TextBox x:Name="WatermarkPdfInputText" Margin="0,0,0,10" IsReadOnly="True"/>
-
-                <!-- Watermark Settings -->
-                <Border Background="{DynamicResource InputBrush}" CornerRadius="8" Padding="14,10" Margin="0,0,0,12">
+          <!-- 4. Split / Delete / Organize PDF -->
+          <TabItem x:Name="SplitPdfTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconSplitPdfGeometry}"/>
+                <TextBlock x:Name="SplitPdfTabHeader" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="370"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,14,0">
                   <StackPanel>
-                    <TextBlock x:Name="WatermarkTextLabel" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                    <TextBox x:Name="WatermarkTextInput" Text="สำเนาถูกต้อง" Margin="0,0,0,6" TextChanged="WatermarkConfig_Changed"/>
-                    <!-- Preset chips -->
-                    <WrapPanel Margin="0,0,0,10">
-                      <Button Content="สำเนาถูกต้อง" Margin="0,0,6,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
-                      <Button Content="ใช้สำหรับติดต่อราชการเท่านั้น" Margin="0,0,6,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
-                      <Button Content="DRAFT" Margin="0,0,6,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
-                      <Button Content="CONFIDENTIAL" Margin="0,0,6,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
-                      <Button Content="SAMPLE" Margin="0,0,6,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
-                    </WrapPanel>
-
-                    <!-- Styling Grid: Font Size, Opacity, Angle, Color -->
-                    <Grid Margin="0,0,0,8">
-                      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <StackPanel Margin="0,0,8,0">
-                        <DockPanel Margin="0,0,0,3">
-                          <TextBlock x:Name="WatermarkFontSizeLabel" FontSize="12" FontWeight="SemiBold"/>
-                          <TextBlock x:Name="WatermarkFontSizeValue" HorizontalAlignment="Right" FontSize="12" Text="48 pt" Foreground="{DynamicResource MutedBrush}"/>
-                        </DockPanel>
-                        <Slider x:Name="WatermarkFontSizeSlider" Minimum="12" Maximum="120" Value="48" SmallChange="2" LargeChange="10" ValueChanged="WatermarkConfig_Changed"/>
+                    <TextBlock x:Name="SplitPdfTitle" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="SplitPdfHint" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                    <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="SplitPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickSplitPdf_Click" Margin="0,0,0,10">
+                      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Path Width="24" Height="24" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" Data="{StaticResource IconSplitPdfGeometry}"/>
+                        <TextBlock x:Name="DropSplitPdfText" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <Button x:Name="PickSplitPdfButton" Margin="0,5,0,0" Padding="14,4" Click="PickSplitPdf_Click" HorizontalAlignment="Center"/>
                       </StackPanel>
-                      <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                        <DockPanel Margin="0,0,0,3">
-                          <TextBlock x:Name="WatermarkOpacityLabel" FontSize="12" FontWeight="SemiBold"/>
-                          <TextBlock x:Name="WatermarkOpacityValue" HorizontalAlignment="Right" FontSize="12" Text="30%" Foreground="{DynamicResource MutedBrush}"/>
-                        </DockPanel>
-                        <Slider x:Name="WatermarkOpacitySlider" Minimum="5" Maximum="100" Value="30" SmallChange="5" LargeChange="10" ValueChanged="WatermarkConfig_Changed"/>
-                      </StackPanel>
-                    </Grid>
+                    </Border>
+                    <TextBlock x:Name="SplitSelectedFileLabel" FontSize="12" Margin="0,0,0,3"/>
+                    <TextBox x:Name="SplitPdfInputText" Margin="0,0,0,10" IsReadOnly="True"/>
 
-                    <!-- Angle & Color -->
-                    <Grid Margin="0,0,0,8">
-                      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <StackPanel Margin="0,0,8,0">
-                        <TextBlock x:Name="WatermarkAngleLabel" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                        <StackPanel Orientation="Horizontal">
-                          <RadioButton x:Name="WatermarkAngle45" IsChecked="True" Content="45° (ทแยง)" Margin="0,0,10,0" Foreground="{DynamicResource TextBrush}" Checked="WatermarkConfig_Changed"/>
-                          <RadioButton x:Name="WatermarkAngle0" Content="0° (นอน)" Margin="0,0,10,0" Foreground="{DynamicResource TextBrush}" Checked="WatermarkConfig_Changed"/>
-                          <RadioButton x:Name="WatermarkAngle90" Content="90° (ตั้ง)" Foreground="{DynamicResource TextBrush}" Checked="WatermarkConfig_Changed"/>
+                    <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                      <StackPanel>
+                        <TextBlock x:Name="SplitModeLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <WrapPanel>
+                          <RadioButton x:Name="SplitAllOption" IsChecked="True" Margin="0,0,16,6" Foreground="{DynamicResource TextBrush}" Checked="SplitMode_Changed"/>
+                          <RadioButton x:Name="ExtractRangeOption" Margin="0,0,16,6" Foreground="{DynamicResource TextBrush}" Checked="SplitMode_Changed"/>
+                          <RadioButton x:Name="DeletePagesOption" Content="ลบหน้าที่ระบุ (PRO)" Margin="0,0,0,6" Foreground="{DynamicResource TextBrush}" Checked="SplitMode_Changed"/>
+                        </WrapPanel>
+                        <StackPanel x:Name="PageRangePanel" Visibility="Collapsed" Margin="0,6,0,0">
+                          <TextBlock x:Name="PageRangeLabel" FontSize="12"/>
+                          <TextBox x:Name="PageRangeText" Margin="0,3,0,0" Text="1-3, 5"/>
+                          <TextBlock x:Name="PageRangeHint" FontSize="11" Margin="0,2,0,0" Foreground="{DynamicResource MutedBrush}"/>
                         </StackPanel>
                       </StackPanel>
-                      <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                        <TextBlock x:Name="WatermarkColorLabel" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                        <StackPanel Orientation="Horizontal">
-                          <RadioButton x:Name="WatermarkColorGray" IsChecked="True" Content="เทา" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" Checked="WatermarkConfig_Changed"/>
-                          <RadioButton x:Name="WatermarkColorRed" Content="แดง" Margin="0,0,12,0" Foreground="{DynamicResource TextBrush}" Checked="WatermarkConfig_Changed"/>
-                          <RadioButton x:Name="WatermarkColorBlue" Content="น้ำเงิน" Foreground="{DynamicResource TextBrush}" Checked="WatermarkConfig_Changed"/>
-                        </StackPanel>
-                      </StackPanel>
-                    </Grid>
+                    </Border>
 
-                    <!-- Scope: All pages, Odd, Even, Custom -->
-                    <TextBlock x:Name="WatermarkScopeLabel" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,4"/>
-                    <WrapPanel Orientation="Horizontal">
-                      <RadioButton x:Name="WatermarkAllPagesOption" IsChecked="True" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
-                      <RadioButton x:Name="WatermarkOddPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
-                      <RadioButton x:Name="WatermarkEvenPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
-                      <RadioButton x:Name="WatermarkCustomPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
+                    <TextBlock x:Name="SplitOutputLabel" FontSize="12" Margin="0,0,0,3"/>
+                    <DockPanel Margin="0,0,0,12">
+                      <Button x:Name="PickSplitOutputButton" DockPanel.Dock="Right" Click="PickSplitOutput_Click"/>
+                      <TextBox x:Name="SplitOutputText" IsReadOnly="True"/>
+                    </DockPanel>
+
+                    <WrapPanel>
+                      <Button x:Name="StartSplitButton" Style="{StaticResource PrimaryButton}" Padding="18,9" Click="StartSplit_Click"/>
+                      <Button x:Name="OpenVisualOrganizerButton" Content="🗂️ จัดเรียง/ลบหน้าแบบตารางภาพ (PRO)" Padding="14,9" Click="OpenVisualOrganizer_Click"/>
                     </WrapPanel>
-                    <StackPanel x:Name="WatermarkCustomRangePanel" Visibility="Collapsed" Margin="0,4,0,0">
-                      <TextBlock x:Name="WatermarkCustomRangeLabel" FontSize="12"/>
-                      <TextBox x:Name="WatermarkCustomRangeText" Margin="0,3,0,0" Text="1, 3-5"/>
-                    </StackPanel>
                   </StackPanel>
-                </Border>
-
-                <!-- Output Folder -->
-                <TextBlock x:Name="WatermarkOutputLabel" FontSize="12" Margin="0,0,0,3"/>
-                <DockPanel Margin="0,0,0,12">
-                  <Button x:Name="PickWatermarkOutputButton" DockPanel.Dock="Right" Click="PickWatermarkOutput_Click"/>
-                  <TextBox x:Name="WatermarkOutputText" IsReadOnly="True"/>
-                </DockPanel>
-
-                <Button x:Name="StartWatermarkButton" HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}" Padding="20,9" Click="StartWatermark_Click"/>
-              </StackPanel>
-            </ScrollViewer>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
-              <Grid>
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
-                  <Button x:Name="WatermarkPrevPageButton" Content="◀" Padding="7,3" Click="WatermarkPrevPage_Click"/>
-                  <TextBlock x:Name="WatermarkPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
-                  <Button x:Name="WatermarkNextPageButton" Content="▶" Padding="7,3" Click="WatermarkNextPage_Click"/>
-                </StackPanel>
-                <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=WatermarkZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                  <Grid>
-                    <Image x:Name="WatermarkPreviewImage" Stretch="Uniform" MaxWidth="350" MaxHeight="520">
-                      <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=WatermarkZoomSlider, Path=Value}" ScaleY="{Binding ElementName=WatermarkZoomSlider, Path=Value}"/></Image.LayoutTransform>
-                    </Image>
-                    <TextBlock x:Name="WatermarkPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-                  </Grid>
                 </ScrollViewer>
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                  <Button Content="−" Padding="9,4" Tag="{Binding ElementName=WatermarkZoomSlider}" Click="ZoomOut_Click"/>
-                  <Slider x:Name="WatermarkZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
-                  <Button Content="+" Padding="9,4" Tag="{Binding ElementName=WatermarkZoomSlider}" Click="ZoomIn_Click"/>
-                  <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=WatermarkZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
-                </StackPanel>
+                <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                  <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                      <Button x:Name="SplitPrevPageButton" Content="◀" Padding="7,3" Click="SplitPrevPage_Click"/>
+                      <TextBlock x:Name="SplitPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
+                      <Button x:Name="SplitNextPageButton" Content="▶" Padding="7,3" Click="SplitNextPage_Click"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=SplitZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                      <Grid Margin="10">
+                        <Image x:Name="SplitPreviewImage" Stretch="Uniform" MaxWidth="330" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}">
+                          <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=SplitZoomSlider, Path=Value}" ScaleY="{Binding ElementName=SplitZoomSlider, Path=Value}"/></Image.LayoutTransform>
+                        </Image>
+                        <TextBlock x:Name="SplitPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                      </Grid>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                      <Button Content="−" Padding="9,4" Tag="{Binding ElementName=SplitZoomSlider}" Click="ZoomOut_Click"/>
+                      <Slider x:Name="SplitZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
+                      <Button Content="+" Padding="9,4" Tag="{Binding ElementName=SplitZoomSlider}" Click="ZoomIn_Click"/>
+                      <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=SplitZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
               </Grid>
             </Border>
-          </Grid>
-        </Border>
-      </TabItem>
+          </TabItem>
 
-      <!-- 7. Protect / Unlock PDF -->
-      <TabItem x:Name="ProtectPdfTab">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconLockGeometry}"/>
-            <TextBlock x:Name="ProtectPdfTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,18,0">
-              <StackPanel>
-                <TextBlock x:Name="ProtectPdfTitle" FontSize="20" FontWeight="SemiBold"/>
-                <TextBlock x:Name="ProtectPdfHint" Margin="0,3,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-                <Border Style="{StaticResource SquareDropZone}" Drop="ProtectPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickProtectPdf_Click" Margin="0,0,0,10">
-                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Path Width="26" Height="26" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,5" Data="{StaticResource IconLockGeometry}"/>
-                    <TextBlock x:Name="DropProtectPdfText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                    <Button x:Name="PickProtectPdfButton" Margin="0,6,0,0" Padding="14,5" Click="PickProtectPdf_Click" HorizontalAlignment="Center"/>
-                  </StackPanel>
-                </Border>
-                <TextBox x:Name="ProtectPdfInputText" IsReadOnly="True" Margin="0,0,0,10"/>
-
-                <Border Background="{DynamicResource InputBrush}" CornerRadius="8" Padding="12,10" Margin="0,0,0,10">
+          <!-- 5. Rotate PDF -->
+          <TabItem x:Name="RotatePdfTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconRotatePdfGeometry}"/>
+                <TextBlock x:Name="RotatePdfTabHeader" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="370"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,14,0">
                   <StackPanel>
-                    <TextBlock x:Name="ProtectModeLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                      <RadioButton x:Name="LockPdfOption" IsChecked="True" Margin="0,0,20,0" Foreground="{DynamicResource TextBrush}" Checked="ProtectMode_Changed" GroupName="ProtectMode"/>
-                      <RadioButton x:Name="UnlockPdfOption" Foreground="{DynamicResource TextBrush}" Checked="ProtectMode_Changed" GroupName="ProtectMode"/>
-                    </StackPanel>
+                    <TextBlock x:Name="RotatePdfTitle" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="RotatePdfHint" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                    <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="RotatePdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickRotatePdf_Click" Margin="0,0,0,8">
+                      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Path Width="24" Height="24" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" Data="{StaticResource IconRotatePdfGeometry}"/>
+                        <TextBlock x:Name="DropRotatePdfText" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <Button x:Name="PickRotatePdfButton" Margin="0,5,0,0" Padding="14,4" Click="PickRotatePdf_Click" HorizontalAlignment="Center"/>
+                      </StackPanel>
+                    </Border>
+                    <ListBox x:Name="RotatePdfList" ItemTemplate="{StaticResource FileItemTemplate}" Height="96" SelectionMode="Extended" AllowDrop="True" Drop="RotatePdf_Drop" DragOver="Files_DragOver" SelectionChanged="RotatePdfList_SelectionChanged" Margin="0,0,0,6"/>
+                    <WrapPanel Margin="0,0,0,8">
+                      <Button Content="เพิ่มไฟล์ (Batch PRO)" Click="PickRotatePdf_Click"/>
+                      <Button Content="ลบที่เลือก" Click="RemoveRotateItem_Click"/>
+                      <Button Content="ล้างทั้งหมด" Click="ClearRotateItems_Click"/>
+                    </WrapPanel>
 
-                    <StackPanel x:Name="LockPasswordPanel">
-                      <TextBlock x:Name="ProtectUserPassLabel" FontSize="12" Margin="0,0,0,4"/>
-                      <PasswordBox x:Name="ProtectUserPassBox" Margin="0,0,0,10"/>
-                      <TextBlock x:Name="ProtectOwnerPassLabel" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,4"/>
-                      <PasswordBox x:Name="ProtectOwnerPassBox" Margin="0,0,0,10"/>
-                      <TextBlock x:Name="ProtectPermissionsLabel" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                      <StackPanel>
+                        <TextBlock x:Name="RotateAngleLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                          <RadioButton x:Name="Rotate90Option" IsChecked="True" Margin="0,0,16,0" Foreground="{DynamicResource TextBrush}" Checked="RotateOption_Changed"/>
+                          <RadioButton x:Name="Rotate180Option" Margin="0,0,16,0" Foreground="{DynamicResource TextBrush}" Checked="RotateOption_Changed"/>
+                          <RadioButton x:Name="Rotate270Option" Foreground="{DynamicResource TextBrush}" Checked="RotateOption_Changed"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="RotateScopeLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <WrapPanel Orientation="Horizontal">
+                          <RadioButton x:Name="RotateAllPagesOption" IsChecked="True" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
+                          <RadioButton x:Name="RotateOddPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
+                          <RadioButton x:Name="RotateEvenPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
+                          <RadioButton x:Name="RotateCustomPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="RotateScope_Changed"/>
+                        </WrapPanel>
+
+                        <StackPanel x:Name="RotateCustomRangePanel" Visibility="Collapsed" Margin="0,6,0,0">
+                          <TextBlock x:Name="RotateCustomRangeLabel" FontSize="12"/>
+                          <TextBox x:Name="RotateCustomRangeText" Margin="0,3,0,0" Text="1, 3-5"/>
+                        </StackPanel>
+                      </StackPanel>
+                    </Border>
+
+                    <Button x:Name="StartRotateButton" HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}" Padding="18,9" Click="StartRotate_Click"/>
+                  </StackPanel>
+                </ScrollViewer>
+                <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                  <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                      <Button x:Name="RotatePrevPageButton" Content="◀" Padding="7,3" Click="RotatePrevPage_Click"/>
+                      <TextBlock x:Name="RotatePageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
+                      <Button x:Name="RotateNextPageButton" Content="▶" Padding="7,3" Click="RotateNextPage_Click"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=RotateZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                      <Grid Margin="10">
+                        <Image x:Name="RotatePreviewImage" Stretch="Uniform" MaxWidth="330" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}">
+                          <Image.LayoutTransform>
+                            <TransformGroup>
+                              <RotateTransform x:Name="RotatePreviewTransform" Angle="0"/>
+                              <ScaleTransform ScaleX="{Binding ElementName=RotateZoomSlider, Path=Value}" ScaleY="{Binding ElementName=RotateZoomSlider, Path=Value}"/>
+                            </TransformGroup>
+                          </Image.LayoutTransform>
+                        </Image>
+                        <TextBlock x:Name="RotatePreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                      </Grid>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                      <Button Content="−" Padding="9,4" Tag="{Binding ElementName=RotateZoomSlider}" Click="ZoomOut_Click"/>
+                      <Slider x:Name="RotateZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
+                      <Button Content="+" Padding="9,4" Tag="{Binding ElementName=RotateZoomSlider}" Click="ZoomIn_Click"/>
+                      <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=RotateZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Border>
+          </TabItem>
+
+          <!-- 6. Watermark & Official Rubber Stamps (Tiled Pattern + Framed Stamps + Image PNG) -->
+          <TabItem x:Name="WatermarkPdfTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconWatermarkGeometry}"/>
+                <TextBlock x:Name="WatermarkPdfTabHeader" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="370"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,14,0">
+                  <StackPanel>
+                    <TextBlock x:Name="WatermarkPdfTitle" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="WatermarkPdfHint" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                    <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="WatermarkPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickWatermarkPdf_Click" Margin="0,0,0,8">
+                      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Path Width="24" Height="24" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" Data="{StaticResource IconWatermarkGeometry}"/>
+                        <TextBlock x:Name="DropWatermarkPdfText" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <Button x:Name="PickWatermarkPdfButton" Margin="0,5,0,0" Padding="14,4" Click="PickWatermarkPdf_Click" HorizontalAlignment="Center"/>
+                      </StackPanel>
+                    </Border>
+                    <ListBox x:Name="WatermarkPdfList" ItemTemplate="{StaticResource FileItemTemplate}" Height="78" SelectionMode="Extended" AllowDrop="True" Drop="WatermarkPdf_Drop" DragOver="Files_DragOver" SelectionChanged="WatermarkPdfList_SelectionChanged" Margin="0,0,0,6"/>
+                    <WrapPanel Margin="0,0,0,8">
+                      <Button Content="เพิ่มไฟล์ (Batch PRO)" Click="PickWatermarkPdf_Click"/>
+                      <Button Content="ลบที่เลือก" Click="RemoveWatermarkItem_Click"/>
+                      <Button Content="ล้างทั้งหมด" Click="ClearWatermarkItems_Click"/>
+                    </WrapPanel>
+
+                    <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                      <StackPanel>
+                        <WrapPanel Margin="0,0,0,8">
+                          <RadioButton x:Name="WatermarkModeTextOption" Content="ข้อความ / ตรายาง" IsChecked="True" Margin="0,0,18,4" Foreground="{DynamicResource TextBrush}" GroupName="WmKind" Checked="WatermarkKind_Changed"/>
+                          <RadioButton x:Name="WatermarkModeImageOption" Content="รูปภาพ / โลโก้ PNG (PRO)" Margin="0,0,18,4" Foreground="{DynamicResource TextBrush}" GroupName="WmKind" Checked="WatermarkKind_Changed"/>
+                          <CheckBox x:Name="WatermarkTiledCheck" Content="💮 ปูลายน้ำซ้ำเต็มแผ่น (Tiled Grid PRO)" Foreground="{DynamicResource TextBrush}" Checked="WatermarkConfig_Changed" Unchecked="WatermarkConfig_Changed"/>
+                        </WrapPanel>
+
+                        <!-- Text & Stamp Mode Panel -->
+                        <StackPanel x:Name="WatermarkTextModePanel">
+                          <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="235"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                              <TextBlock x:Name="WatermarkTextLabel" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                              <TextBox x:Name="WatermarkTextInput" Text="สำเนาถูกต้อง" TextChanged="WatermarkConfig_Changed"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                              <TextBlock Text="ลวดลายกรอบตราประทับ (Stamp Style)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                              <ComboBox x:Name="WatermarkStampStyleCombo" SelectionChanged="WatermarkStampStyle_Changed">
+                                <ComboBoxItem Content="ข้อความล้วน (ฟรี)" IsSelected="True"/>
+                                <ComboBoxItem Content="กรอบตรายางสองชั้น (PRO)"/>
+                                <ComboBoxItem Content="สำเนาถูกต้อง + ลงชื่อ + วันที่ พ.ศ. (PRO)"/>
+                                <ComboBoxItem Content="ตราประทับวงกลม (Circular Seal PRO)"/>
+                              </ComboBox>
+                            </StackPanel>
+                          </Grid>
+
+                          <WrapPanel Margin="0,0,0,8">
+                            <Button Content="สำเนาถูกต้อง" Margin="0,0,5,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
+                            <Button Content="ใช้สำหรับติดต่อราชการเท่านั้น" Margin="0,0,5,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
+                            <Button Content="จ่ายแล้ว (PAID)" Margin="0,0,5,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
+                            <Button Content="ด่วนที่สุด" Margin="0,0,5,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
+                            <Button Content="CONFIDENTIAL" Margin="0,0,5,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
+                            <Button Content="DRAFT" Margin="0,0,5,4" Padding="8,3" FontSize="11" Click="WatermarkPreset_Click"/>
+                          </WrapPanel>
+                        </StackPanel>
+
+                        <!-- Image Mode Panel -->
+                        <StackPanel x:Name="WatermarkImageModePanel" Visibility="Collapsed" Margin="0,0,0,8">
+                          <TextBlock Text="เลือกรูปโลโก้ / ตราประทับ / ลายเซ็น (.png / .jpg / .webp)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                          <DockPanel Margin="0,0,0,6">
+                            <Button DockPanel.Dock="Right" Content="เลือกรูปภาพ…" Click="PickWatermarkImage_Click"/>
+                            <TextBox x:Name="WatermarkImagePathText" IsReadOnly="True"/>
+                          </DockPanel>
+                          <DockPanel>
+                            <TextBlock Text="ขนาดโลโก้ (% ของหน้ากว้าง)" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="WatermarkImageScaleValue" HorizontalAlignment="Right" FontSize="12" Text="35%" Foreground="{DynamicResource MutedBrush}"/>
+                          </DockPanel>
+                          <Slider x:Name="WatermarkImageScaleSlider" Minimum="10" Maximum="90" Value="35" SmallChange="5" ValueChanged="WatermarkConfig_Changed"/>
+                        </StackPanel>
+
+                        <!-- Size & Opacity -->
+                        <Grid Margin="0,0,0,8">
+                          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                          <StackPanel Margin="0,0,8,0">
+                            <DockPanel Margin="0,0,0,3">
+                              <TextBlock x:Name="WatermarkFontSizeLabel" FontSize="12" FontWeight="SemiBold"/>
+                              <TextBlock x:Name="WatermarkFontSizeValue" HorizontalAlignment="Right" FontSize="12" Text="48 pt" Foreground="{DynamicResource MutedBrush}"/>
+                            </DockPanel>
+                            <Slider x:Name="WatermarkFontSizeSlider" Minimum="12" Maximum="120" Value="48" SmallChange="2" LargeChange="10" ValueChanged="WatermarkConfig_Changed"/>
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                            <DockPanel Margin="0,0,0,3">
+                              <TextBlock x:Name="WatermarkOpacityLabel" FontSize="12" FontWeight="SemiBold"/>
+                              <TextBlock x:Name="WatermarkOpacityValue" HorizontalAlignment="Right" FontSize="12" Text="30%" Foreground="{DynamicResource MutedBrush}"/>
+                            </DockPanel>
+                            <Slider x:Name="WatermarkOpacitySlider" Minimum="5" Maximum="100" Value="30" SmallChange="5" LargeChange="10" ValueChanged="WatermarkConfig_Changed"/>
+                          </StackPanel>
+                        </Grid>
+
+                        <!-- Angle, Color & Position -->
+                        <Grid Margin="0,0,0,8">
+                          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                          <StackPanel Margin="0,0,8,0">
+                            <TextBlock x:Name="WatermarkAngleLabel" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <StackPanel Orientation="Horizontal">
+                              <RadioButton x:Name="WatermarkAngle45" IsChecked="True" Content="45°" Margin="0,0,10,0" Foreground="{DynamicResource TextBrush}" GroupName="WmAngle" Checked="WatermarkConfig_Changed"/>
+                              <RadioButton x:Name="WatermarkAngle0" Content="0°" Margin="0,0,10,0" Foreground="{DynamicResource TextBrush}" GroupName="WmAngle" Checked="WatermarkConfig_Changed"/>
+                              <RadioButton x:Name="WatermarkAngle90" Content="90°" Foreground="{DynamicResource TextBrush}" GroupName="WmAngle" Checked="WatermarkConfig_Changed"/>
+                            </StackPanel>
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                            <TextBlock x:Name="WatermarkColorLabel" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <StackPanel Orientation="Horizontal">
+                              <RadioButton x:Name="WatermarkColorGray" IsChecked="True" Content="เทา" Margin="0,0,10,0" Foreground="{DynamicResource TextBrush}" GroupName="WmColor" Checked="WatermarkConfig_Changed"/>
+                              <RadioButton x:Name="WatermarkColorRed" Content="แดง" Margin="0,0,10,0" Foreground="{DynamicResource TextBrush}" GroupName="WmColor" Checked="WatermarkConfig_Changed"/>
+                              <RadioButton x:Name="WatermarkColorBlue" Content="น้ำเงิน" Foreground="{DynamicResource TextBrush}" GroupName="WmColor" Checked="WatermarkConfig_Changed"/>
+                            </StackPanel>
+                          </StackPanel>
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                          <TextBlock Text="ตำแหน่ง:" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                          <ComboBox x:Name="WatermarkPositionCombo" Width="190" SelectionChanged="WatermarkPosition_Changed">
+                            <ComboBoxItem Content="กึ่งกลางหน้า (Center)" IsSelected="True"/>
+                            <ComboBoxItem Content="มุมซ้ายบน (Top-Left)"/>
+                            <ComboBoxItem Content="มุมขวาบน (Top-Right)"/>
+                            <ComboBoxItem Content="มุมซ้ายล่าง (Bottom-Left)"/>
+                            <ComboBoxItem Content="มุมขวาล่าง (Bottom-Right)"/>
+                          </ComboBox>
+                        </StackPanel>
+
+                        <TextBlock x:Name="WatermarkScopeLabel" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,4"/>
+                        <WrapPanel Orientation="Horizontal">
+                          <RadioButton x:Name="WatermarkAllPagesOption" IsChecked="True" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
+                          <RadioButton x:Name="WatermarkOddPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
+                          <RadioButton x:Name="WatermarkEvenPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
+                          <RadioButton x:Name="WatermarkCustomPagesOption" Margin="0,0,14,4" Foreground="{DynamicResource TextBrush}" Checked="WatermarkScope_Changed"/>
+                        </WrapPanel>
+                        <StackPanel x:Name="WatermarkCustomRangePanel" Visibility="Collapsed" Margin="0,4,0,0">
+                          <TextBlock x:Name="WatermarkCustomRangeLabel" FontSize="12"/>
+                          <TextBox x:Name="WatermarkCustomRangeText" Margin="0,3,0,0" Text="1, 3-5"/>
+                        </StackPanel>
+                      </StackPanel>
+                    </Border>
+
+                    <TextBlock x:Name="WatermarkOutputLabel" FontSize="12" Margin="0,0,0,3"/>
+                    <DockPanel Margin="0,0,0,10">
+                      <Button x:Name="PickWatermarkOutputButton" DockPanel.Dock="Right" Click="PickWatermarkOutput_Click"/>
+                      <TextBox x:Name="WatermarkOutputText" IsReadOnly="True"/>
+                    </DockPanel>
+                    <Button x:Name="StartWatermarkButton" HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}" Padding="18,9" Click="StartWatermark_Click"/>
+                  </StackPanel>
+                </ScrollViewer>
+
+                <!-- LIVE WATERMARK & STAMP OVERLAY PREVIEW -->
+                <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                  <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                      <Button x:Name="WatermarkPrevPageButton" Content="◀" Padding="7,3" Click="WatermarkPrevPage_Click"/>
+                      <TextBlock x:Name="WatermarkPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
+                      <Button x:Name="WatermarkNextPageButton" Content="▶" Padding="7,3" Click="WatermarkNextPage_Click"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=WatermarkZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                      <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10">
+                        <Grid.LayoutTransform>
+                          <ScaleTransform ScaleX="{Binding ElementName=WatermarkZoomSlider, Path=Value}" ScaleY="{Binding ElementName=WatermarkZoomSlider, Path=Value}"/>
+                        </Grid.LayoutTransform>
+                        <Image x:Name="WatermarkPreviewImage" Stretch="Uniform" MaxWidth="330" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}"/>
+                        <Grid x:Name="WatermarkOverlayHost" IsHitTestVisible="False" ClipToBounds="True" Visibility="Collapsed">
+                          <!-- Single / Framed Stamp Preview -->
+                          <Border x:Name="WatermarkStampFrameBorder" BorderThickness="0" CornerRadius="5" Padding="8,4"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" Margin="14">
+                            <Border.RenderTransform>
+                              <RotateTransform x:Name="WatermarkOverlayTextRotate" Angle="-45"/>
+                            </Border.RenderTransform>
+                            <StackPanel HorizontalAlignment="Center">
+                              <TextBlock x:Name="WatermarkOverlayText" Text="สำเนาถูกต้อง" FontWeight="Bold" FontSize="24" TextAlignment="Center"/>
+                              <TextBlock x:Name="WatermarkOverlaySubText" Visibility="Collapsed" FontSize="9.5" TextAlignment="Center" Margin="0,2,0,0"/>
+                            </StackPanel>
+                          </Border>
+                          <!-- Tiled Pattern Overlay Preview -->
+                          <UniformGrid x:Name="WatermarkTiledOverlayGrid" Rows="4" Columns="2" Visibility="Collapsed" IsHitTestVisible="False" Margin="6"/>
+                          <!-- Image Logo Overlay -->
+                          <Image x:Name="WatermarkOverlayImage" Visibility="Collapsed" Stretch="Uniform" Width="110" Opacity="0.3"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" Margin="14">
+                            <Image.RenderTransform>
+                              <RotateTransform x:Name="WatermarkOverlayImageRotate" Angle="-45"/>
+                            </Image.RenderTransform>
+                          </Image>
+                        </Grid>
+                        <TextBlock x:Name="WatermarkPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                      </Grid>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                      <Button Content="−" Padding="9,4" Tag="{Binding ElementName=WatermarkZoomSlider}" Click="ZoomOut_Click"/>
+                      <Slider x:Name="WatermarkZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
+                      <Button Content="+" Padding="9,4" Tag="{Binding ElementName=WatermarkZoomSlider}" Click="ZoomIn_Click"/>
+                      <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=WatermarkZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Border>
+          </TabItem>
+
+          <!-- 7. Protect / Unlock PDF -->
+          <TabItem x:Name="ProtectPdfTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconLockGeometry}"/>
+                <TextBlock x:Name="ProtectPdfTabHeader" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="370"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                  <StackPanel>
+                    <TextBlock x:Name="ProtectPdfTitle" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="ProtectPdfHint" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                    <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="ProtectPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickProtectPdf_Click" Margin="0,0,0,8">
+                      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Path Width="24" Height="24" Stretch="Uniform" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,4" Data="{StaticResource IconLockGeometry}"/>
+                        <TextBlock x:Name="DropProtectPdfText" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <Button x:Name="PickProtectPdfButton" Margin="0,5,0,0" Padding="14,4" Click="PickProtectPdf_Click" HorizontalAlignment="Center"/>
+                      </StackPanel>
+                    </Border>
+                    <ListBox x:Name="ProtectPdfList" ItemTemplate="{StaticResource FileItemTemplate}" Height="86" SelectionMode="Extended" AllowDrop="True" Drop="ProtectPdf_Drop" DragOver="Files_DragOver" SelectionChanged="ProtectPdfList_SelectionChanged" Margin="0,0,0,6"/>
+                    <WrapPanel Margin="0,0,0,8">
+                      <Button Content="เพิ่มไฟล์ (Batch)" Click="PickProtectPdf_Click"/>
+                      <Button Content="ลบที่เลือก" Click="RemoveProtectItem_Click"/>
+                      <Button Content="ล้างทั้งหมด" Click="ClearProtectItems_Click"/>
+                    </WrapPanel>
+
+                    <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
+                      <StackPanel>
+                        <TextBlock x:Name="ProtectModeLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                          <RadioButton x:Name="LockPdfOption" IsChecked="True" Margin="0,0,20,0" Foreground="{DynamicResource TextBrush}" Checked="ProtectMode_Changed" GroupName="ProtectMode"/>
+                          <RadioButton x:Name="UnlockPdfOption" Foreground="{DynamicResource TextBrush}" Checked="ProtectMode_Changed" GroupName="ProtectMode"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="LockPasswordPanel">
+                          <TextBlock x:Name="ProtectUserPassLabel" FontSize="12" Margin="0,0,0,4"/>
+                          <PasswordBox x:Name="ProtectUserPassBox" Margin="0,0,0,8"/>
+                          <TextBlock x:Name="ProtectOwnerPassLabel" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,4"/>
+                          <PasswordBox x:Name="ProtectOwnerPassBox" Margin="0,0,0,8"/>
+                          <TextBlock x:Name="ProtectPermissionsLabel" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                          <WrapPanel>
+                            <CheckBox x:Name="AllowPrintCheck" IsChecked="True" Margin="0,0,16,4" Foreground="{DynamicResource TextBrush}"/>
+                            <CheckBox x:Name="AllowCopyCheck" IsChecked="False" Margin="0,0,16,4" Foreground="{DynamicResource TextBrush}"/>
+                            <CheckBox x:Name="AllowModifyCheck" IsChecked="False" Margin="0,0,0,4" Foreground="{DynamicResource TextBrush}"/>
+                          </WrapPanel>
+                        </StackPanel>
+
+                        <StackPanel x:Name="UnlockPasswordPanel" Visibility="Collapsed">
+                          <TextBlock x:Name="UnlockPassLabel" FontSize="12" Margin="0,0,0,4"/>
+                          <PasswordBox x:Name="UnlockPassBox"/>
+                        </StackPanel>
+                      </StackPanel>
+                    </Border>
+
+                    <TextBlock x:Name="ProtectOutputLabel" FontSize="12" Margin="0,0,0,4"/>
+                    <DockPanel Margin="0,0,0,10">
+                      <Button x:Name="PickProtectOutputButton" DockPanel.Dock="Right" Click="PickProtectOutput_Click"/>
+                      <TextBox x:Name="ProtectOutputText" IsReadOnly="True"/>
+                    </DockPanel>
+                    <Button x:Name="StartProtectButton" Style="{StaticResource PrimaryButton}" Padding="18,9" HorizontalAlignment="Left" Click="StartProtect_Click"/>
+                  </StackPanel>
+                </ScrollViewer>
+                <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                  <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                      <Button x:Name="ProtectPrevPageButton" Content="◀" Padding="7,3" Click="ProtectPrevPage_Click"/>
+                      <TextBlock x:Name="ProtectPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
+                      <Button x:Name="ProtectNextPageButton" Content="▶" Padding="7,3" Click="ProtectNextPage_Click"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=ProtectZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                      <Grid Margin="10">
+                        <Image x:Name="ProtectPreviewImage" Stretch="Uniform" MaxWidth="330" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}">
+                          <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=ProtectZoomSlider, Path=Value}" ScaleY="{Binding ElementName=ProtectZoomSlider, Path=Value}"/></Image.LayoutTransform>
+                        </Image>
+                        <TextBlock x:Name="ProtectPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                      </Grid>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                      <Button Content="−" Padding="9,4" Tag="{Binding ElementName=ProtectZoomSlider}" Click="ZoomOut_Click"/>
+                      <Slider x:Name="ProtectZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
+                      <Button Content="+" Padding="9,4" Tag="{Binding ElementName=ProtectZoomSlider}" Click="ZoomIn_Click"/>
+                      <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=ProtectZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Border>
+          </TabItem>
+
+          <!-- 8. PRO Power Suite (7 Sub-Tools: Compress, PageNum+Borders, Sign&Redact, Layout A4/N-up, Offline OCR, Workflows, Metadata) -->
+          <TabItem x:Name="ProToolsTab">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconProToolsGeometry}"/>
+                <TextBlock x:Name="ProToolsTabHeader" Text="เครื่องมือ PRO" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Sub-tool Switcher Bar -->
+                <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                  <Border x:Name="ProToolsLockBanner" DockPanel.Dock="Right" Background="#78350F" CornerRadius="8" Padding="10,5" VerticalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="UpgradePro_Click">
+                    <TextBlock x:Name="ProToolsLockBannerText" Text="🔒 PRO ฿199 — คลิกปลดล็อก" FontSize="11.5" FontWeight="SemiBold" Foreground="#FDE68A"/>
+                  </Border>
+                  <WrapPanel DockPanel.Dock="Left">
+                    <Button x:Name="SubCompressBtn" Content="📦 บีบอัด PDF" Padding="10,6" Margin="0,0,5,4" Click="ProSubTool_Click" Tag="0"/>
+                    <Button x:Name="SubPageNumBtn" Content="🔢 เลขหน้า &amp; กรอบ" Padding="10,6" Margin="0,0,5,4" Click="ProSubTool_Click" Tag="1"/>
+                    <Button x:Name="SubSignRedactBtn" Content="✍️ เซ็น &amp; คาดดำ" Padding="10,6" Margin="0,0,5,4" Click="ProSubTool_Click" Tag="2"/>
+                    <Button x:Name="SubLayoutBtn" Content="📐 A4 / ตัดขอบ / N-up" Padding="10,6" Margin="0,0,5,4" Click="ProSubTool_Click" Tag="3"/>
+                    <Button x:Name="SubOcrBtn" Content="🔍 ดึงข้อความ OCR" Padding="10,6" Margin="0,0,5,4" Click="ProSubTool_Click" Tag="4"/>
+                    <Button x:Name="SubWorkflowBtn" Content="⚡ สูตรลัดคลิกเดียว" Padding="10,6" Margin="0,0,5,4" Click="ProSubTool_Click" Tag="5"/>
+                    <Button x:Name="SubMetaBtn" Content="🧹 Metadata &amp; ขาวดำ" Padding="10,6" Margin="0,0,5,4" Click="ProSubTool_Click" Tag="6"/>
+                  </WrapPanel>
+                </DockPanel>
+
+                <!-- SUB 0: COMPRESS PDF -->
+                <Grid x:Name="CompressSubPanel" Grid.Row="1">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="360"/></Grid.ColumnDefinitions>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                    <StackPanel>
+                      <TextBlock Text="📦 บีบอัดขนาดไฟล์ PDF (Compress PDF)" FontSize="19" FontWeight="SemiBold"/>
+                      <TextBlock Text="ลดขนาดไฟล์ PDF สำหรับส่งอีเมล LINE หรืออัปโหลดระบบราชการ — แสดงขนาดก่อน/หลังและ % ที่ลดได้" Margin="0,2,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                      <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="CompressPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickCompressPdf_Click" Margin="0,0,0,10">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock Text="วางไฟล์ PDF ที่ต้องการบีบอัดที่นี่ หรือคลิกเพื่อเลือกไฟล์" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <Button Content="เลือกไฟล์ PDF" Margin="0,6,0,0" Padding="14,4" Click="PickCompressPdf_Click" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <TextBox x:Name="CompressInputText" IsReadOnly="True" Margin="0,0,0,10"/>
+
+                      <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,12">
+                        <StackPanel>
+                          <TextBlock Text="ระดับการบีบอัด (Compression Level)" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                          <RadioButton x:Name="CompressHighOption" Content="คมชัดสูง (150 DPI / คุณภาพ 82%) — เหมาะสำหรับงานพิมพ์และเอกสารสำคัญ" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6" GroupName="CompPreset"/>
+                          <RadioButton x:Name="CompressBalancedOption" IsChecked="True" Content="สมดุลแนะนำ (115 DPI / คุณภาพ 68%) — คมชัดอ่านง่าย ลดขนาดได้มาก" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6" GroupName="CompPreset"/>
+                          <RadioButton x:Name="CompressSmallestOption" Content="ไฟล์เล็กสุด (85 DPI / คุณภาพ 52%) — เน้นส่งอีเมล/อัปโหลดเว็บที่จำกัด MB" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,10" GroupName="CompPreset"/>
+                          <CheckBox x:Name="CompressGrayscaleCheck" Content="แปลงเป็นขาวดำ (Grayscale) เพิ่มเติมเพื่อลดขนาดและประหยัดหมึก" Foreground="{DynamicResource TextBrush}"/>
+                        </StackPanel>
+                      </Border>
+
+                      <Border x:Name="CompressResultCard" Visibility="Collapsed" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,10">
+                        <TextBlock x:Name="CompressResultText" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" TextWrapping="Wrap"/>
+                      </Border>
+
+                      <Button Content="📦 เริ่มบีบอัดและบันทึก PDF" Style="{StaticResource PrimaryButton}" Padding="18,9" HorizontalAlignment="Left" Click="StartCompress_Click"/>
+                    </StackPanel>
+                  </ScrollViewer>
+                  <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                    <Grid Margin="10">
+                      <Image x:Name="CompressPreviewImage" Stretch="Uniform" MaxWidth="320" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}"/>
+                      <TextBlock x:Name="CompressPreviewEmpty" Text="เลือก PDF เพื่อดูตัวอย่าง" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    </Grid>
+                  </Border>
+                </Grid>
+
+                <!-- SUB 1: PAGE NUMBERS, HEADER & DECORATIVE PAGE BORDERS -->
+                <Grid x:Name="PageNumbersSubPanel" Grid.Row="1" Visibility="Collapsed">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="360"/></Grid.ColumnDefinitions>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                    <StackPanel>
+                      <TextBlock Text="🔢 ใส่เลขหน้า หัวกระดาษ &amp; ตีกรอบลวดลายเอกสาร" FontSize="19" FontWeight="SemiBold"/>
+                      <TextBlock Text="ใส่เลขหน้าอัตโนมัติ เพิ่มข้อความหัวกระดาษ เส้นคั่นหัว-ท้าย และลวดลายกรอบหน้ากระดาษ" Margin="0,2,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                      <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="PageNumPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickPageNumPdf_Click" Margin="0,0,0,10">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock Text="วางไฟล์ PDF ที่ต้องการใส่เลขหน้า/ตีกรอบที่นี่ หรือคลิกเพื่อเลือกไฟล์" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <Button Content="เลือกไฟล์ PDF" Margin="0,6,0,0" Padding="14,4" Click="PickPageNumPdf_Click" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <TextBox x:Name="PageNumInputText" IsReadOnly="True" Margin="0,0,0,10"/>
+
+                      <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,12">
+                        <StackPanel>
+                          <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                              <TextBlock Text="ตำแหน่งเลขหน้า" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                              <ComboBox x:Name="PageNumPositionCombo">
+                                <ComboBoxItem Content="ล่าง-กลาง (Bottom Center)" IsSelected="True"/>
+                                <ComboBoxItem Content="ล่าง-ขวา (Bottom Right)"/>
+                                <ComboBoxItem Content="ล่าง-ซ้าย (Bottom Left)"/>
+                                <ComboBoxItem Content="บน-กลาง (Top Center)"/>
+                                <ComboBoxItem Content="บน-ขวา (Top Right)"/>
+                                <ComboBoxItem Content="บน-ซ้าย (Top Left)"/>
+                              </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                              <TextBlock Text="รูปแบบข้อความ ({page}, {total})" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                              <TextBox x:Name="PageNumFormatText" Text="หน้า {page} / {total}"/>
+                            </StackPanel>
+                          </Grid>
+
+                          <WrapPanel Margin="0,0,0,8">
+                            <Button Content="หน้า {page} / {total}" Padding="8,3" FontSize="11" Click="PageNumPreset_Click"/>
+                            <Button Content="Page {page} of {total}" Padding="8,3" FontSize="11" Click="PageNumPreset_Click"/>
+                            <Button Content="- {page} -" Padding="8,3" FontSize="11" Click="PageNumPreset_Click"/>
+                            <Button Content="{}{page}" Padding="8,3" FontSize="11" Click="PageNumPreset_Click"/>
+                          </WrapPanel>
+
+                          <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                              <TextBlock Text="ลวดลายกรอบหน้ากระดาษ (Page Border)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                              <ComboBox x:Name="PageBorderStyleCombo">
+                                <ComboBoxItem Content="ไม่ตีกรอบ (None)" IsSelected="True"/>
+                                <ComboBoxItem Content="กรอบเส้นเดี่ยวมาตรฐาน (Single Line)"/>
+                                <ComboBoxItem Content="กรอบคู่ทางการ (Double Formal Frame)"/>
+                                <ComboBoxItem Content="เข้ามุมฉากโมเดิร์น 4 มุม (Corner Marks)"/>
+                              </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                              <TextBlock Text="ข้อความหัวกระดาษ (Header — ไม่บังคับ)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                              <TextBox x:Name="PageHeaderText" ToolTip="เช่น ชื่อบริษัท หรือชื่อรายงาน"/>
+                            </StackPanel>
+                          </Grid>
+
+                          <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="10"/><ColumnDefinition Width="110"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                              <TextBlock Text="เริ่มนับจากเลข" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                              <TextBox x:Name="PageNumStartText" Text="1"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                              <TextBlock Text="ขนาดอักษร (pt)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                              <TextBox x:Name="PageNumFontSizeText" Text="11"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4" VerticalAlignment="Bottom">
+                              <CheckBox x:Name="PageNumSkipFirstCheck" Content="เว้นหน้าแรก (หน้าปก)" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,4"/>
+                              <CheckBox x:Name="PageNumDividerBarCheck" Content="ขีดเส้นคั่นหัว-ท้ายเอกสาร" Foreground="{DynamicResource TextBrush}"/>
+                            </StackPanel>
+                          </Grid>
+                        </StackPanel>
+                      </Border>
+
+                      <Button Content="🔢 บันทึก PDF พร้อมเลขหน้า &amp; กรอบ" Style="{StaticResource PrimaryButton}" Padding="18,9" HorizontalAlignment="Left" Click="StartPageNumbers_Click"/>
+                    </StackPanel>
+                  </ScrollViewer>
+                  <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                    <Grid Margin="10">
+                      <Image x:Name="PageNumPreviewImage" Stretch="Uniform" MaxWidth="320" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}"/>
+                      <TextBlock x:Name="PageNumPreviewEmpty" Text="เลือก PDF เพื่อดูตัวอย่าง" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    </Grid>
+                  </Border>
+                </Grid>
+
+                <!-- SUB 2: INTERACTIVE SIGN & TRUE REDACT STUDIO -->
+                <Grid x:Name="SignRedactSubPanel" Grid.Row="1" Visibility="Collapsed">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="360"/></Grid.ColumnDefinitions>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                    <StackPanel>
+                      <TextBlock Text="✍️ เซ็นเอกสารอิเล็กทรอนิกส์ &amp; คาดดำปิดข้อมูลลับถาวร" FontSize="19" FontWeight="SemiBold"/>
+                      <TextBlock Text="วาดลายเซ็นด้วยเมาส์/ปากกา นำเข้าภาพลายเซ็นพร้อมตัดพื้นขาวอัตโนมัติ และคาดดำข้อมูลลับแบบเผาทับพิกเซลถาวร" Margin="0,2,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                      <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="SignRedactPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickSignRedactPdf_Click" Margin="0,0,0,10">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock Text="วางไฟล์ PDF ที่ต้องการเซ็นชื่อหรือคาดดำข้อมูลลับที่นี่" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <Button Content="เลือกไฟล์ PDF" Margin="0,6,0,0" Padding="14,4" Click="PickSignRedactPdf_Click" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <TextBox x:Name="SignRedactInputText" IsReadOnly="True" Margin="0,0,0,12"/>
+
+                      <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                        <StackPanel>
+                          <TextBlock Text="ความสามารถของสตูดิโอเซ็นชื่อ &amp; คาดดำ (Sign &amp; True Redact Studio)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                          <TextBlock Foreground="{DynamicResource MutedBrush}" FontSize="12" LineHeight="20" TextWrapping="Wrap"
+                                     Text="• วาดลายเซ็นสดเลือกสีหมึก (น้ำเงินปากกา / ดำ / แดง) แล้วลากวางบนจุดที่ต้องการเซ็นได้แม่นยำ&#x0a;• นำเข้ารูปถ่ายลายเซ็นบนกระดาษ พร้อมระบบตัดพื้นหลังสีขาวให้เป็นพื้นใสอัตโนมัติ&#x0a;• ประทับวันที่ พ.ศ. หรือชื่อ-ตำแหน่งลงบนบรรทัดเอกสาร&#x0a;• True PDF Redaction: คาดดำทับเลขบัตรประชาชน/เลขบัญชี/ราคาต้นทุน โดยเผาทับลงพิกเซลถาวร ป้องกันการคลุมดำก๊อปปี้ข้อความข้างใต้ 100%"/>
+                        </StackPanel>
+                      </Border>
+
+                      <Button Content="✍️ เปิดสตูดิโอเซ็นเอกสาร &amp; คาดดำ (Open Studio)" Style="{StaticResource PrimaryButton}" Padding="20,10" HorizontalAlignment="Left" Click="OpenSignRedactStudio_Click"/>
+                    </StackPanel>
+                  </ScrollViewer>
+                  <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                    <Grid Margin="10">
+                      <Image x:Name="SignRedactPreviewImage" Stretch="Uniform" MaxWidth="320" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}"/>
+                      <TextBlock x:Name="SignRedactPreviewEmpty" Text="เลือก PDF เพื่อดูตัวอย่าง" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    </Grid>
+                  </Border>
+                </Grid>
+
+                <!-- SUB 3: NORMALIZE TO A4, AUTO-CROP & N-UP (2-IN-1 / 4-IN-1) -->
+                <Grid x:Name="LayoutSubPanel" Grid.Row="1" Visibility="Collapsed">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="360"/></Grid.ColumnDefinitions>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                    <StackPanel>
+                      <TextBlock Text="📐 ปรับทุกหน้าเป็น A4 เท่ากัน, ตัดขอบสแกน &amp; จัดหน้า 2-in-1 / 4-in-1" FontSize="19" FontWeight="SemiBold"/>
+                      <TextBlock Text="แก้ปัญหาไฟล์รวมที่มีขนาดหน้าเล็ก-ใหญ่ไม่เท่ากัน ตัดขอบดำเครื่องสแกน หรือย่อสไลด์หลายหน้าลงในแผ่น A4 เดียว" Margin="0,2,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                      <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="LayoutPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickLayoutPdf_Click" Margin="0,0,0,10">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock Text="วางไฟล์ PDF ที่ต้องการจัดขนาดหน้า A4 / N-up ที่นี่" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <Button Content="เลือกไฟล์ PDF" Margin="0,6,0,0" Padding="14,4" Click="PickLayoutPdf_Click" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <TextBox x:Name="LayoutInputText" IsReadOnly="True" Margin="0,0,0,10"/>
+
+                      <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,12">
+                        <StackPanel>
+                          <TextBlock Text="รูปแบบการจัดเรียงหน้าลงบนกระดาษ A4" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                          <RadioButton x:Name="Layout1UpOption" IsChecked="True" Content="1 หน้าต่อแผ่น — ปรับขนาดทุกหน้าให้เป็น A4 มาตรฐานเท่ากันทั้งเล่ม (Normalize to A4)" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6" GroupName="NUpMode"/>
+                          <RadioButton x:Name="Layout2UpOption" Content="2 หน้าใน 1 แผ่น A4 (2-in-1 Handout) — ประหยัดกระดาษครึ่งหนึ่ง" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6" GroupName="NUpMode"/>
+                          <RadioButton x:Name="Layout4UpOption" Content="4 หน้าใน 1 แผ่น A4 (4-in-1 Slide Grid) — เหมาะสำหรับพิมพ์สไลด์สรุป" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,10" GroupName="NUpMode"/>
+
+                          <WrapPanel>
+                            <CheckBox x:Name="LayoutAutoCropCheck" Content="✂️ ตัดขอบขาว/ขอบเงาสแกนส่วนเกินอัตโนมัติ (Auto-Crop)" Foreground="{DynamicResource TextBrush}" Margin="0,0,16,6"/>
+                            <CheckBox x:Name="LayoutDrawCellBorderCheck" IsChecked="True" Content="ตีกรอบบางๆ รอบแต่ละหน้าย่อย (สำหรับ 2-in-1 / 4-in-1)" Foreground="{DynamicResource TextBrush}" Margin="0,0,16,6"/>
+                            <CheckBox x:Name="LayoutForcePortraitCheck" Content="บังคับ A4 แนวตั้งทุกแผ่น" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6"/>
+                          </WrapPanel>
+                        </StackPanel>
+                      </Border>
+
+                      <Button Content="📐 จัดหน้า A4 และบันทึกไฟล์ PDF" Style="{StaticResource PrimaryButton}" Padding="18,9" HorizontalAlignment="Left" Click="StartLayoutPdf_Click"/>
+                    </StackPanel>
+                  </ScrollViewer>
+                  <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                    <Grid Margin="10">
+                      <Image x:Name="LayoutPreviewImage" Stretch="Uniform" MaxWidth="320" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}"/>
+                      <TextBlock x:Name="LayoutPreviewEmpty" Text="เลือก PDF เพื่อดูตัวอย่าง" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    </Grid>
+                  </Border>
+                </Grid>
+
+                <!-- SUB 4: OFFLINE THAI/ENGLISH OCR -->
+                <Grid x:Name="OcrSubPanel" Grid.Row="1" Visibility="Collapsed">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="380"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                      <TextBlock Text="🔍 ดึงข้อความ OCR (ออฟไลน์)" FontSize="19" FontWeight="SemiBold"/>
+                      <TextBlock Text="อ่านข้อความภาษาไทยและอังกฤษจาก PDF สแกน หรือรูปภาพใบเสร็จ/เอกสาร โดยไม่ส่งไฟล์ขึ้นคลาวด์" Margin="0,2,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
+                      <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="OcrFile_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickOcrFile_Click" Margin="0,0,0,8">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock Text="วางไฟล์ PDF สแกน หรือรูปภาพที่นี่" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <Button Content="เลือกไฟล์ PDF / รูปภาพ" Margin="0,6,0,0" Padding="14,4" Click="PickOcrFile_Click" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <TextBox x:Name="OcrInputText" IsReadOnly="True" Margin="0,0,0,10"/>
+
+                      <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="12,10" Margin="0,0,0,12">
+                        <StackPanel>
+                          <TextBlock Text="ภาษาที่ใช้อ่าน (OCR Engine Language)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                          <ComboBox x:Name="OcrLanguageCombo" Margin="0,0,0,8"/>
+                          <TextBlock Text="ช่วงหน้าสำหรับไฟล์ PDF (เว้นว่าง = ทุกหน้า, เช่น 1-3)" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                          <TextBox x:Name="OcrPageRangeText"/>
+                        </StackPanel>
+                      </Border>
+
+                      <Button Content="🔍 เริ่มดึงข้อความจากเอกสาร" Style="{StaticResource PrimaryButton}" Padding="18,9" HorizontalAlignment="Left" Click="StartOcr_Click"/>
+                    </StackPanel>
+                  </ScrollViewer>
+
+                  <Border Grid.Column="2" Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="12">
+                    <Grid>
+                      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                      <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                        <TextBlock Text="📄 ข้อความที่ดึงได้ (สามารถแก้ไข/คัดลอกได้ทันที)" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                          <Button Content="📋 คัดลอกทั้งหมด" Padding="10,5" Click="CopyOcrText_Click"/>
+                          <Button Content="💾 บันทึก .txt" Padding="10,5" Margin="0" Click="SaveOcrText_Click"/>
+                        </StackPanel>
+                      </DockPanel>
+                      <TextBox x:Name="OcrOutputBox" Grid.Row="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" FontFamily="Segoe UI" FontSize="13" Padding="10"/>
+                    </Grid>
+                  </Border>
+                </Grid>
+
+                <!-- SUB 5: ONE-CLICK WORKFLOW RECIPES -->
+                <Grid x:Name="WorkflowSubPanel" Grid.Row="1" Visibility="Collapsed">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="350"/></Grid.ColumnDefinitions>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                    <StackPanel>
+                      <TextBlock Text="⚡ สูตรลัดคลิกเดียวจบ (One-Click Workflow Recipes)" FontSize="19" FontWeight="SemiBold"/>
+                      <TextBlock Text="รวมหลายขั้นตอนที่ใช้ประจำไว้ในปุ่มเดียว รองรับทำทีละหลายไฟล์พร้อมกัน (Batch Pipeline)" Margin="0,2,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+
+                      <!-- Preset Recipe Cards -->
+                      <WrapPanel Margin="0,0,0,10">
+                        <Button Content="🏛️ สูตรเอกสารราชการ (A4 + ตราสำเนาถูกต้องพร้อมวันที่ + บีบอัด)" Padding="11,7" Margin="0,0,6,6" Click="RecipeGov_Click"/>
+                        <Button Content="📊 สูตรรายงานส่งลูกค้า (A4 + เลขหน้า &amp; กรอบคู่ + ล้าง Metadata)" Padding="11,7" Margin="0,0,6,6" Click="RecipeReport_Click"/>
+                        <Button Content="🔒 สูตรเอกสารลับองค์กร (ปูลายน้ำ CONFIDENTIAL เต็มแผ่น + ล้าง Metadata + ล็อกรหัส)" Padding="11,7" Margin="0,0,6,6" Click="RecipeSecret_Click"/>
+                      </WrapPanel>
+
+                      <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="WorkflowPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickWorkflowPdfs_Click" Margin="0,0,0,8">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock Text="วางไฟล์ PDF (1 หรือหลายไฟล์) ที่ต้องการรันสูตรลัดที่นี่" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <Button Content="เลือกไฟล์ PDF" Margin="0,5,0,0" Padding="14,4" Click="PickWorkflowPdfs_Click" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <ListBox x:Name="WorkflowPdfList" ItemTemplate="{StaticResource FileItemTemplate}" Height="74" SelectionMode="Extended" Margin="0,0,0,6"/>
+                      <WrapPanel Margin="0,0,0,8">
+                        <Button Content="ลบที่เลือก" Click="RemoveWorkflowItem_Click"/>
+                        <Button Content="ล้างรายการ" Click="ClearWorkflowItems_Click"/>
+                      </WrapPanel>
+
+                      <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                        <StackPanel>
+                          <TextBlock Text="ปรับแต่งลำดับขั้นตอนในสูตรนี้ (Pipeline Steps)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                          <WrapPanel Margin="0,0,0,6">
+                            <CheckBox x:Name="WfNormalizeA4Check" IsChecked="True" Content="1. ปรับทุกหน้าเป็น A4 เท่ากัน" Foreground="{DynamicResource TextBrush}" Margin="0,0,16,6"/>
+                            <CheckBox x:Name="WfStampCheck" IsChecked="True" Content="2. ประทับลายน้ำ/ตรายาง:" Foreground="{DynamicResource TextBrush}" Margin="0,0,8,6"/>
+                            <TextBox x:Name="WfStampText" Text="สำเนาถูกต้อง" Width="155" Margin="0,0,12,6"/>
+                            <CheckBox x:Name="WfOfficialStampCheck" IsChecked="True" Content="กรอบตรายาง+วันที่ พ.ศ." Foreground="{DynamicResource TextBrush}" Margin="0,0,12,6"/>
+                            <CheckBox x:Name="WfTiledStampCheck" Content="ปูเต็มแผ่น" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6"/>
+                          </WrapPanel>
+                          <WrapPanel Margin="0,0,0,6">
+                            <CheckBox x:Name="WfPageNumbersCheck" Content="3. ใส่เลขหน้าอัตโนมัติ" Foreground="{DynamicResource TextBrush}" Margin="0,0,16,6"/>
+                            <CheckBox x:Name="WfFormalBorderCheck" Content="ตีกรอบคู่ทางการ" Foreground="{DynamicResource TextBrush}" Margin="0,0,16,6"/>
+                            <CheckBox x:Name="WfCleanMetaCheck" IsChecked="True" Content="4. ล้าง Metadata แฝง" Foreground="{DynamicResource TextBrush}" Margin="0,0,16,6"/>
+                            <CheckBox x:Name="WfCompressCheck" IsChecked="True" Content="5. บีบอัดขนาดไฟล์" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6"/>
+                          </WrapPanel>
+                          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <CheckBox x:Name="WfProtectCheck" Content="6. ล็อกรหัสผ่านเปิดไฟล์:" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <PasswordBox x:Name="WfPasswordBox" Width="180"/>
+                          </StackPanel>
+                        </StackPanel>
+                      </Border>
+
+                      <Button Content="⚡ รันสูตรลัดคลิกเดียวกับทุกไฟล์ที่เลือก" Style="{StaticResource PrimaryButton}" Padding="20,9" HorizontalAlignment="Left" Click="RunWorkflow_Click"/>
+                    </StackPanel>
+                  </ScrollViewer>
+
+                  <Border Grid.Column="1" Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="14">
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="⚡ สายพานอัตโนมัติ (Pipeline)" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                      <TextBlock Foreground="{DynamicResource MutedBrush}" FontSize="12" LineHeight="21" TextWrapping="Wrap"
+                                 Text="แทนที่จะต้องกดเข้าออกทีละ 4–5 แท็บ สูตรลัดจะนำไฟล์ PDF ของคุณวิ่งผ่านทุกขั้นตอนที่ติ๊กไว้ตามลำดับอัตโนมัติ แล้วบันทึกเป็นไฟล์สำเร็จรูปพร้อมส่งงานในคลิกเดียว!&#x0a;&#x0a;• ประหยัดเวลาเตรียมเอกสารซ้ำๆ&#x0a;• ทำงานออฟไลน์ในเครื่อง 100%&#x0a;• ลบไฟล์พักชั่วคราวให้อัตโนมัติหลังจบงาน"/>
+                    </StackPanel>
+                  </Border>
+                </Grid>
+
+                <!-- SUB 6: METADATA & GRAYSCALE -->
+                <Grid x:Name="MetadataSubPanel" Grid.Row="1" Visibility="Collapsed">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="360"/></Grid.ColumnDefinitions>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                    <StackPanel>
+                      <TextBlock Text="🧹 จัดการ Metadata &amp; แปลง PDF ขาวดำ" FontSize="19" FontWeight="SemiBold"/>
+                      <TextBlock Text="ตรวจสอบ แก้ไข หรือล้างข้อมูลแฝง (Author/Creator) เพื่อความเป็นส่วนตัว และแปลงเอกสารสีเป็นขาวดำประหยัดหมึก" Margin="0,2,0,10" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                      <Border Style="{StaticResource SquareDropZone}" DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="MetaPdf_Drop" DragOver="Files_DragOver" MouseLeftButtonUp="PickMetaPdf_Click" Margin="0,0,0,10">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock Text="วางไฟล์ PDF ที่นี่เพื่ออ่าน Metadata หรือแปลงเป็นขาวดำ" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <Button Content="เลือกไฟล์ PDF" Margin="0,6,0,0" Padding="14,4" Click="PickMetaPdf_Click" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <TextBox x:Name="MetaInputText" IsReadOnly="True" Margin="0,0,0,10"/>
+
+                      <Border Background="{DynamicResource InputBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,12">
+                        <StackPanel>
+                          <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                              <TextBlock Text="ชื่อเรื่อง (Title)" FontSize="12" Margin="0,0,0,3"/>
+                              <TextBox x:Name="MetaTitleBox"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                              <TextBlock Text="ผู้สร้าง (Author)" FontSize="12" Margin="0,0,0,3"/>
+                              <TextBox x:Name="MetaAuthorBox"/>
+                            </StackPanel>
+                          </Grid>
+                          <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                              <TextBlock Text="หัวข้อ (Subject)" FontSize="12" Margin="0,0,0,3"/>
+                              <TextBox x:Name="MetaSubjectBox"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                              <TextBlock Text="คำค้น (Keywords)" FontSize="12" Margin="0,0,0,3"/>
+                              <TextBox x:Name="MetaKeywordsBox"/>
+                            </StackPanel>
+                          </Grid>
+                          <TextBlock x:Name="MetaSummaryText" FontSize="11.5" Foreground="{DynamicResource MutedBrush}"/>
+                        </StackPanel>
+                      </Border>
+
                       <WrapPanel>
-                        <CheckBox x:Name="AllowPrintCheck" IsChecked="True" Margin="0,0,16,4" Foreground="{DynamicResource TextBrush}"/>
-                        <CheckBox x:Name="AllowCopyCheck" IsChecked="False" Margin="0,0,16,4" Foreground="{DynamicResource TextBrush}"/>
-                        <CheckBox x:Name="AllowModifyCheck" IsChecked="False" Margin="0,0,0,4" Foreground="{DynamicResource TextBrush}"/>
+                        <Button Content="🧹 ล้าง Metadata แฝงทั้งหมด &amp; บันทึก" Style="{StaticResource PrimaryButton}" Padding="16,9" Click="CleanMetadata_Click"/>
+                        <Button Content="💾 บันทึก Metadata ที่แก้ไข" Padding="14,9" Click="SaveMetadata_Click"/>
+                        <Button Content="🖨️ แปลง PDF เป็นขาวดำ (Grayscale)" Padding="14,9" Click="ConvertGrayscalePdf_Click"/>
                       </WrapPanel>
                     </StackPanel>
-
-                    <StackPanel x:Name="UnlockPasswordPanel" Visibility="Collapsed">
-                      <TextBlock x:Name="UnlockPassLabel" FontSize="12" Margin="0,0,0,4"/>
-                      <PasswordBox x:Name="UnlockPassBox"/>
-                    </StackPanel>
-                  </StackPanel>
-                </Border>
-
-                <TextBlock x:Name="ProtectOutputLabel" FontSize="12" Margin="0,0,0,4"/>
-                <DockPanel Margin="0,0,0,12">
-                  <Button x:Name="PickProtectOutputButton" DockPanel.Dock="Right" Click="PickProtectOutput_Click"/>
-                  <TextBox x:Name="ProtectOutputText" IsReadOnly="True"/>
-                </DockPanel>
-                <Button x:Name="StartProtectButton" Style="{StaticResource PrimaryButton}" Padding="20,10" HorizontalAlignment="Left" Click="StartProtect_Click"/>
-              </StackPanel>
-            </ScrollViewer>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
-              <Grid>
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
-                  <Button x:Name="ProtectPrevPageButton" Content="◀" Padding="7,3" Click="ProtectPrevPage_Click"/>
-                  <TextBlock x:Name="ProtectPageIndicator" VerticalAlignment="Center" Margin="8,0" Text="0 / 0" Foreground="{DynamicResource MutedBrush}"/>
-                  <Button x:Name="ProtectNextPageButton" Content="▶" Padding="7,3" Click="ProtectNextPage_Click"/>
-                </StackPanel>
-                <ScrollViewer Grid.Row="1" Tag="{Binding ElementName=ProtectZoomSlider}" PreviewMouseWheel="Preview_MouseWheel" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                  <Grid>
-                    <Image x:Name="ProtectPreviewImage" Stretch="Uniform" MaxWidth="350" MaxHeight="520">
-                      <Image.LayoutTransform><ScaleTransform ScaleX="{Binding ElementName=ProtectZoomSlider, Path=Value}" ScaleY="{Binding ElementName=ProtectZoomSlider, Path=Value}"/></Image.LayoutTransform>
-                    </Image>
-                    <TextBlock x:Name="ProtectPreviewEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-                  </Grid>
-                </ScrollViewer>
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                  <Button Content="−" Padding="9,4" Tag="{Binding ElementName=ProtectZoomSlider}" Click="ZoomOut_Click"/>
-                  <Slider x:Name="ProtectZoomSlider" Width="120" Minimum="0.5" Maximum="4" Value="1" SmallChange="0.1" Margin="4,0,10,0"/>
-                  <Button Content="+" Padding="9,4" Tag="{Binding ElementName=ProtectZoomSlider}" Click="ZoomIn_Click"/>
-                  <TextBlock Width="42" VerticalAlignment="Center" Text="{Binding ElementName=ProtectZoomSlider, Path=Value, StringFormat={}{0:P0}}"/>
-                </StackPanel>
+                  </ScrollViewer>
+                  <Border Grid.Column="1" Style="{StaticResource PreviewViewportCard}">
+                    <Grid Margin="10">
+                      <Image x:Name="MetaPreviewImage" Stretch="Uniform" MaxWidth="320" MaxHeight="500" Effect="{DynamicResource PaperDropShadow}"/>
+                      <TextBlock x:Name="MetaPreviewEmpty" Text="เลือก PDF เพื่อดูตัวอย่าง" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
+                    </Grid>
+                  </Border>
+                </Grid>
               </Grid>
             </Border>
-          </Grid>
-        </Border>
-      </TabItem>
+          </TabItem>
 
-      <!-- 8. Settings (Accessible via top-right Settings button) -->
-      <TabItem x:Name="SettingsTab" Visibility="Collapsed">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconSettingsGeometry}"/>
-            <TextBlock x:Name="SettingsTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel MaxWidth="920" HorizontalAlignment="Left">
-              <TextBlock x:Name="SettingsTitle" FontSize="20" FontWeight="SemiBold"/>
-              <TextBlock x:Name="SettingsHint" Margin="0,3,0,16" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
-              <TextBlock x:Name="ThemeLabel" FontWeight="SemiBold"/>
-              <UniformGrid x:Name="ThemeCardsPanel" Columns="4" Margin="0,8,0,18"/>
-              <TextBlock x:Name="LanguageLabel" FontWeight="SemiBold"/>
-              <StackPanel Orientation="Horizontal" Margin="0,7,0,16">
-                <Button x:Name="ThaiButton" Style="{StaticResource ChoiceButton}" Content="ไทย" Click="Thai_Click"/>
-                <Button x:Name="EnglishButton" Style="{StaticResource ChoiceButton}" Content="English" Click="English_Click"/>
+          <!-- 9. Settings -->
+          <TabItem x:Name="SettingsTab" Visibility="Collapsed">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconSettingsGeometry}"/>
+                <TextBlock x:Name="SettingsTabHeader" VerticalAlignment="Center"/>
               </StackPanel>
-              <TextBlock x:Name="DefaultFolderLabel" FontWeight="SemiBold"/>
-              <DockPanel Margin="0,5,0,16" Width="680" HorizontalAlignment="Left">
-                <Button x:Name="PickDefaultFolderButton" DockPanel.Dock="Right" Click="PickDefaultFolder_Click"/>
-                <TextBox x:Name="DefaultFolderText" IsReadOnly="True"/>
-              </DockPanel>
-              <Button x:Name="SettingsUpdateButton" HorizontalAlignment="Left" Click="CheckUpdate_Click"/>
-            </StackPanel>
-          </ScrollViewer>
-        </Border>
-      </TabItem>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="920" HorizontalAlignment="Left">
+                  <TextBlock x:Name="SettingsTitle" FontSize="20" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="SettingsHint" Margin="0,3,0,14" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
 
-      <!-- 9. About -->
-      <TabItem x:Name="AboutTab" Margin="6,0,0,0">
-        <TabItem.Header>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,7,0" VerticalAlignment="Center" Data="{StaticResource IconAboutGeometry}"/>
-            <TextBlock x:Name="AboutTabHeader" VerticalAlignment="Center"/>
-          </StackPanel>
-        </TabItem.Header>
-        <Border Style="{StaticResource Panel}" Margin="0,10,0,0">
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="420"/></Grid.ColumnDefinitions>
-            <StackPanel Margin="0,0,28,0">
-              <TextBlock x:Name="AboutTitle" FontSize="20" FontWeight="SemiBold"/>
-              <TextBlock x:Name="AboutPurposeTitle" FontSize="15" FontWeight="SemiBold" Margin="0,14,0,4"/>
-              <TextBlock x:Name="AboutPurposeText" TextWrapping="Wrap" LineHeight="22" Foreground="{DynamicResource MutedBrush}"/>
-              <TextBlock x:Name="AboutPrivacyTitle" FontSize="15" FontWeight="SemiBold" Margin="0,14,0,4"/>
-              <TextBlock x:Name="AboutPrivacyText" TextWrapping="Wrap" LineHeight="22" Foreground="{DynamicResource MutedBrush}"/>
-              <Button x:Name="ProjectPageButton" HorizontalAlignment="Left" Margin="0,18,0,0" Click="ProjectPage_Click"/>
-            </StackPanel>
-            <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="16">
-              <StackPanel VerticalAlignment="Center">
-                <TextBlock x:Name="CoffeeTitle" FontSize="18" FontWeight="SemiBold" TextAlignment="Center"/>
-                <TextBlock x:Name="CoffeeText" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,10"/>
-                <Grid>
-                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <StackPanel Margin="0,0,6,0">
-                    <Border Background="White" CornerRadius="8" Padding="6"><Image Source="Assets/Support-TrueMoney.png" Height="220" Stretch="Uniform"/></Border>
-                    <TextBlock Text="TrueMoney" HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                  <Border Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,16">
+                    <DockPanel>
+                      <StackPanel DockPanel.Dock="Left">
+                        <TextBlock x:Name="SettingsLicenseTitle" Text="สถานะสิทธิ์การใช้งาน (License)" FontWeight="SemiBold" FontSize="13.5"/>
+                        <TextBlock x:Name="SettingsLicenseStatusText" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,3,0,0"/>
+                      </StackPanel>
+                      <Button DockPanel.Dock="Right" Content="💎 จัดการคีย์ PRO / อัปเกรด ฿199" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center" Click="UpgradePro_Click"/>
+                    </DockPanel>
+                  </Border>
+
+                  <TextBlock x:Name="ThemeLabel" FontWeight="SemiBold"/>
+                  <UniformGrid x:Name="ThemeCardsPanel" Columns="4" Margin="0,8,0,16"/>
+                  <TextBlock x:Name="LanguageLabel" FontWeight="SemiBold"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,7,0,16">
+                    <Button x:Name="ThaiButton" Style="{StaticResource ChoiceButton}" Content="ไทย" Click="Thai_Click"/>
+                    <Button x:Name="EnglishButton" Style="{StaticResource ChoiceButton}" Content="English" Click="English_Click"/>
                   </StackPanel>
-                  <StackPanel Grid.Column="1" Margin="6,0,0,0">
-                    <Border Background="White" CornerRadius="8" Padding="6"><Image Source="Assets/Support-PromptPay.jpeg" Height="220" Stretch="Uniform"/></Border>
-                    <TextBlock Text="PromptPay" HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,6,0,0"/>
-                  </StackPanel>
-                </Grid>
-                <Button x:Name="CoffeeButton" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center" Margin="0,10,0,0" Click="Coffee_Click"/>
-              </StackPanel>
+                  <TextBlock x:Name="DefaultFolderLabel" FontWeight="SemiBold"/>
+                  <DockPanel Margin="0,5,0,16" Width="680" HorizontalAlignment="Left">
+                    <Button x:Name="PickDefaultFolderButton" DockPanel.Dock="Right" Click="PickDefaultFolder_Click"/>
+                    <TextBox x:Name="DefaultFolderText" IsReadOnly="True"/>
+                  </DockPanel>
+                  <WrapPanel>
+                    <Button x:Name="SettingsUpdateButton" Click="CheckUpdate_Click"/>
+                    <Button Content="💬 แจ้งปัญหา / แนะนำฟีเจอร์" Click="Feedback_Click"/>
+                  </WrapPanel>
+                </StackPanel>
+              </ScrollViewer>
             </Border>
-          </Grid>
-        </Border>
-      </TabItem>
-    </TabControl>
-    <Border Grid.Row="2" Margin="0,14,0,0" Padding="14,10" Background="{DynamicResource StatusBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+          </TabItem>
+
+          <!-- 10. About -->
+          <TabItem x:Name="AboutTab" Margin="4,0,0,0">
+            <TabItem.Header>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Width="13" Height="13" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" Margin="0,0,6,0" VerticalAlignment="Center" Data="{StaticResource IconAboutGeometry}"/>
+                <TextBlock x:Name="AboutTabHeader" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TabItem.Header>
+            <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="420"/></Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,28,0">
+                  <TextBlock x:Name="AboutTitle" FontSize="20" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="AboutPurposeTitle" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                  <TextBlock x:Name="AboutPurposeText" TextWrapping="Wrap" LineHeight="22" Foreground="{DynamicResource MutedBrush}"/>
+                  <TextBlock x:Name="AboutPrivacyTitle" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                  <TextBlock x:Name="AboutPrivacyText" TextWrapping="Wrap" LineHeight="22" Foreground="{DynamicResource MutedBrush}"/>
+                  <WrapPanel Margin="0,16,0,0">
+                    <Button x:Name="AboutUpgradeBtn" Content="💎 อัปเกรด PRO ฿199 / ใส่คีย์" Style="{StaticResource PrimaryButton}" Click="UpgradePro_Click"/>
+                    <Button Content="💬 แจ้งปัญหา / ติดต่อผู้พัฒนา" Click="Feedback_Click"/>
+                    <Button x:Name="ProjectPageButton" Click="ProjectPage_Click"/>
+                  </WrapPanel>
+                </StackPanel>
+                <Border Grid.Column="1" Background="{DynamicResource DropBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="16">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="CoffeeTitle" FontSize="18" FontWeight="SemiBold" TextAlignment="Center"/>
+                    <TextBlock x:Name="CoffeeText" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,10"/>
+                    <Grid>
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                      <StackPanel Margin="0,0,6,0">
+                        <Border Background="White" CornerRadius="8" Padding="6"><Image Source="Assets/Support-TrueMoney.png" Height="200" Stretch="Uniform"/></Border>
+                        <TextBlock Text="TrueMoney" HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                        <Border Background="White" CornerRadius="8" Padding="6"><Image Source="Assets/Support-PromptPay.jpeg" Height="200" Stretch="Uniform"/></Border>
+                        <TextBlock Text="PromptPay" HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                      </StackPanel>
+                    </Grid>
+                    <Button x:Name="CoffeeButton" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center" Margin="0,10,0,0" Click="UpgradePro_Click"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Border>
+          </TabItem>
+        </TabControl>
+      </Grid>
+
+      <!-- FLOATING MODERN TOAST NOTIFICATION PILL -->
+      <Border x:Name="ToastBanner" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+              Margin="0,0,18,16" CornerRadius="12" Padding="14,10" Background="{DynamicResource PanelBrush}"
+              BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1.5" Effect="{StaticResource ToastShadow}">
+        <Border.RenderTransform>
+          <TranslateTransform x:Name="ToastTranslate" Y="18"/>
+        </Border.RenderTransform>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Width="24" Height="24" CornerRadius="12" Background="#064E3B" Margin="0,0,10,0" VerticalAlignment="Center">
+            <TextBlock Text="✓" Foreground="#34D399" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock x:Name="ToastMessageText" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center" MaxWidth="380" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+          <Button x:Name="ToastOpenFolderBtn" Content="📂 เปิดโฟลเดอร์" Padding="10,5" Margin="0,0,6,0" Style="{StaticResource PrimaryButton}" Click="OpenOutput_Click"/>
+          <Button Content="✕" Padding="7,4" Margin="0" Click="DismissToast_Click"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- FOOTER STATUS BAR -->
+    <Border Grid.Row="2" Margin="0,12,0,0" Padding="14,9" Background="{DynamicResource StatusBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10">
       <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="220"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="210"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
           <TextBlock x:Name="GlobalStatus" FontWeight="SemiBold" VerticalAlignment="Center"/>
           <TextBlock Text=" • " Foreground="{DynamicResource MutedBrush}" Margin="6,0" VerticalAlignment="Center"/>
-          <TextBlock x:Name="EngineStatusText" Text="เอนจิน: PDFium v12.4" Foreground="{DynamicResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
+          <TextBlock x:Name="EngineStatusText" Text="เอนจิน: PDFium + SkiaSharp + WinOCR" Foreground="{DynamicResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
           <TextBlock x:Name="ProgressText" Margin="10,0,0,0" Foreground="{DynamicResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
         </StackPanel>
         <ProgressBar x:Name="WorkProgress" Grid.Column="1" Height="8" Margin="12,0" VerticalAlignment="Center" Minimum="0" Maximum="1" Value="0"/>
-        <Button x:Name="OpenOutputButton" Grid.Column="2" Click="OpenOutput_Click" Margin="8,0,0,0" Visibility="Collapsed"/>
+        <Button x:Name="CancelWorkButton" Grid.Column="2" Content="✕ ยกเลิก" Padding="12,5" Margin="4,0,0,0" Foreground="#F87171" Visibility="Collapsed" Click="CancelWork_Click"/>
+        <Button x:Name="OpenOutputButton" Grid.Column="3" Click="OpenOutput_Click" Margin="6,0,0,0" Visibility="Collapsed"/>
       </Grid>
     </Border>
   </Grid>
